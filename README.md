@@ -1,0 +1,68 @@
+# Tradutor Kriolu (ALUPEC) — Variante de Santiago
+
+Plataforma web inspirada na ergonomia do **Google Tradutor**, dedicada exclusivamente à língua cabo-verdiana (**variante de Santiago / Badiu**) com normalização ortográfica oficial **ALUPEC** em tempo real e análise morfossintática transparente.
+
+Desenvolvido no âmbito da unidade curricular **Laboratório de Projeto Multimédia II** (3.º Ano, 2026/27 — FCT / Universidade de Cabo Verde), seguindo a metodologia *EM OBRA*.
+
+## 1. Fundamentação Legal e Bibliográfica
+- **Constituição da República de Cabo Verde (Art. 9.º):** Promoção das condições para a oficialização da língua materna cabo-verdiana.
+- **Decreto-Lei n.º 67/98 e Decreto-Lei n.º 8/2009:** Aprovação e institucionalização oficial do **ALUPEC** (Alfabeto Unificado para a Escrita do Cabo-verdiano).
+- **Referências Linguísticas:**
+  - **LANG, Jürgen (Org.) (2012).** *Dicionário do Crioulo da Ilha de Santiago (Cabo Verde)*. Tübingen: Gunter Narr Verlag.
+  - **QUINT, Nicolas (1999).** *Dicionário Caboverdiano-Português (Variante de Santiago)*. Lisboa: Verbalis.
+  - **VEIGA, Manuel (1995).** *Introdução à Gramática do Crioulo*. Praia: ICLD.
+  - **VEIGA, Manuel (2002).** *O Caboverdiano em 45 Lições*. Praia: INIC.
+  - **LOPES DA SILVA, Baltasar (1957).** *O Dialecto Crioulo de Cabo Verde*. Lisboa: Imprensa Nacional.
+  - **BAPTISTA, Marlyse (2002).** *The Syntax of Cape Verdean Creole: The Sotavento Varieties*. Amsterdam: John Benjamins.
+
+## 2. Instalação e Execução
+```bash
+# 1. Instalar dependências
+npm install
+
+# 2. Criar schema e povoar base de dados SQLite com léxico referenciado
+npm run db:init
+
+# 3. Correr a bateria de 50 testes da Prova de Conceito (M2)
+npm test
+
+# 4. Correr os testes de composição de frases e idempotência ALUPEC (M3)
+npm run test:frases
+
+# 5. Correr testes de robustez e latência (M4)
+npm run test:falhas
+
+# 6. Arrancar o servidor web (http://localhost:3000)
+npm start
+```
+
+## 3. Motor de Tradução
+O motor mantém uma abordagem **determinística e auditável**, sem LLMs externos:
+
+1. **Nível 1 — Expressão completa:** procura a frase exata no léxico (grafia oficial ou variantes informais registadas) antes de aplicar qualquer regra.
+2. **Nível 2 — Composição gramatical:** resolve cada token com classe gramatical e fonte, e o `CompositorFrases` constrói Português com sujeito, negação (`ka`), progressivo (`sta`), presente (`ta`), passado (`dja`/`ba`), posse (`nha`), preposições, concordância básica de número e pontuação.
+3. **Nível 3 — Fallback:** sugere formas próximas através da Distância de Levenshtein (máx. 3 edições).
+
+A normalização ALUPEC é **idempotente**: formas já oficiais (`trabadju`, `dja`, `kre`, `kume`, `oji`, `kriolu`, ...) são protegidas e nunca reescritas pelas regras fonéticas. O léxico atual tem **225 entradas** cobrindo palavras funcionais, números, dias, família, comida, casa, escola, trabalho, viagens, saúde, serviços e expressões completas.
+
+## 4. Publicação (GitHub + Vercel)
+
+O projeto é uma aplicação Express/Vanilla JS sem build step. Em produção (Vercel), a base SQLite é criada automaticamente em `/tmp` a partir de `database/schema.sql` e `database/seed.sql` no primeiro arranque da função serverless, pois o sistema de ficheiros do projeto é só de leitura.
+
+```bash
+# Repositório GitHub (já existente)
+git remote -v
+git add .
+git commit -m "Preparar deploy Vercel e publicar projeto"
+git push origin main
+
+# Deploy na Vercel (CLI)
+npm i -g vercel
+vercel login
+vercel --prod
+```
+
+`vercel.json` encaminha todos os pedidos para `src/server.js`, que exporta um handler `@vercel/node`. O Express continua a servir `public/` (HTML, CSS, JS e logótipo) e as rotas `/api/*`.
+
+Variáveis de ambiente: nenhuma é obrigatória. Opcionalmente, `DB_PATH` permite indicar outro caminho para a base SQLite (em local, por omissão, `database/kriolu_alupec.sqlite`).
+

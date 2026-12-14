@@ -1,0 +1,295 @@
+-- Povoamento Inicial Fundamentado: Variante de Santiago (STG)
+DELETE FROM sugestoes_colaboradores;
+DELETE FROM regras_alupec;
+DELETE FROM entradas_dicionario;
+DELETE FROM fontes_referencia;
+DELETE FROM variantes;
+
+INSERT INTO variantes (id, codigo, nome, descricao, ativa)
+VALUES (1, 'STG', 'Kriolu de Santiago (Badiu)', 'Variante de Sotavento — âmbito principal do protótipo LPM II (Baptista, 2002).', 1);
+
+-- Fontes Bibliográficas e Legais
+INSERT INTO fontes_referencia (id, sigla, titulo_curto, referencia_completa) VALUES
+(1, 'DL67_98', 'Decreto-Lei n.º 67/98 & DL n.º 8/2009', 'República de Cabo Verde — Aprovação e Oficialização do Alfabeto Unificado para a Escrita do Cabo-verdiano (ALUPEC).'),
+(2, 'LANG2012', 'Lang (2012)', 'LANG, Jürgen (Org.) (2012). Dicionário do Crioulo da Ilha de Santiago (Cabo Verde). Tübingen: Gunter Narr Verlag.'),
+(3, 'QUINT1999', 'Quint (1999)', 'QUINT, Nicolas (1999). Dicionário Caboverdiano-Português (Variante de Santiago). Lisboa: Verbalis.'),
+(4, 'VEIGA1995', 'Veiga (1995 / 2002)', 'VEIGA, Manuel (1995). Introdução à Gramática do Crioulo (ICLD); O Caboverdiano em 45 Lições (2002).'),
+(5, 'SILVA1957', 'Lopes da Silva (1957)', 'LOPES DA SILVA, Baltasar (1957). O Dialecto Crioulo de Cabo Verde. Lisboa: Imprensa Nacional.');
+
+-- Regras Ordenadas de Normalização Informal -> ALUPEC (Santiago)
+INSERT INTO regras_alupec (variante_id, padrao_informal, substituicao_alupec, regra_fonetica, fundamento_teorico, ordem_aplicacao, descricao) VALUES
+(1, 't?ch', 'tx', 'Dígrafo <tx> (africada palatal surda)', 'Decreto-Lei n.º 67/98, Art. 3.º', 1, 'Substitui "ch" e "tch" por "tx" (ex.: tcheu -> txeu, tchuba -> txuba).'),
+(1, 'qu([ei])', 'k$1', 'Grafema <k> antes de e/i', 'Decreto-Lei n.º 67/98 (princípio fonológico)', 2, 'Substitui "que/qui" por "ke/ki" (ex.: quem -> ken).'),
+(1, 'c([aou])', 'k$1', 'Grafema <k> antes de a/o/u', 'Decreto-Lei n.º 67/98 (eliminação de ambiguidade do <c>)', 3, 'Substitui "ca/co/cu" por "ka/ko/ku" (ex.: casa -> kaza).'),
+(1, 'c([ei])', 's$1', 'Grafema <s> antes de e/i', 'Decreto-Lei n.º 67/98', 4, 'Substitui "ce/ci" etimológico por "se/si" (ex.: cidade -> sidadi).'),
+(1, 'ç', 's', 'Substituição da cedilha <ç> por <s>', 'Decreto-Lei n.º 67/98', 5, 'Elimina o grafema "ç", substituindo-o por "s" (ex.: korason).'),
+(1, 'g([ei])', 'dj$1', 'Dígrafo <dj> antes de e/i', 'Veiga (1995); Decreto-Lei n.º 67/98', 6, 'Adapta "ge/gi" aportuguesado para "dje/dji" (ex.: genti -> djenti).'),
+(1, '(?<!d)j', 'dj', 'Dígrafo <dj> (africada palatal sonora)', 'Lopes da Silva (1957); DL 67/98', 7, 'Converte "j" etimológico em "dj" na variante de Santiago, sem duplicar formas já escritas com <dj> (ex.: ajuda -> djuda).'),
+(1, 'lh', 'dj', 'Evolução palatal <lh> -> <dj>', 'Lopes da Silva (1957); Quint (1999)', 8, 'Adapta grafias aportuguesadas com "lh" para "dj" (ex.: trabalho -> trabadju).'),
+(1, '([aeiouáéíóú])s([aeiouáéíóú])', '$1z$2', 'Grafema <z> intervocálico', 'Decreto-Lei n.º 67/98', 9, 'Substitui "s" intervocálico com som /z/ por "z" (ex.: kasa -> kaza).'),
+(1, 'ou', 'o', 'Monotongação <ou> -> <o>', 'Lopes da Silva (1957); Veiga (1995)', 10, 'Reduz o ditongo "ou" para vogal simples "o" (ex.: pouco -> poku).');
+
+-- Entradas Lexicais e Expressões (85 entradas curadas — Santiago / ALUPEC)
+INSERT INTO entradas_dicionario (variante_id, fonte_id, kriolu_alupec, grafias_informais, portugues, classe_gramatical, exemplo_uso) VALUES
+-- Expressões e Saudações (Veiga 2002 / Lang 2012)
+(1, 4, 'N sta ku txeu fomi', 'n sta ku tcheu fomi,m sta ku tcheu fomi', 'estou com muita fome', 'expressão', 'N sta ku txeu fomi oji.'),
+(1, 4, 'nha kaza', 'minha casa,nha casa', 'a minha casa', 'expressão', 'Nha kaza fika na Praia.'),
+(1, 4, 'modi ki bu sta', 'modi que bu sta,como estas', 'como estás', 'expressão', 'Oi, modi ki bu sta?'),
+(1, 4, 'N sta dretu', 'n sta dreto,m sta dretu', 'estou bem', 'expressão', 'Obrigadu, N sta dretu.'),
+(1, 4, 'bon dia', 'bom dia', 'bom dia', 'expressão', 'Bon dia, tudu dretu?'),
+(1, 4, 'boa tardi', 'boa tarde', 'boa tarde', 'expressão', 'Boa tardi, nha amigu.'),
+(1, 4, 'boa noti', 'boa noite', 'boa noite', 'expressão', 'Boa noti, durmi dretu.'),
+(1, 2, 'txeu obrigadu', 'tcheu obrigado,tcheu obrigadu', 'muito obrigado', 'expressão', 'Txeu obrigadu pa bu djuda.'),
+(1, 4, 'ka ten prublema', 'ca tem problema,ka tem prublema', 'não há problema', 'expressão', 'Ka ten prublema, nu ta odja manhan.'),
+(1, 2, 'te manhan', 'ate manha,te manha', 'até amanhã', 'expressão', 'Nu ta odja na skola, te manhan.'),
+
+-- Pronomes Clíticos e Pessoais (Veiga 1995)
+(1, 4, 'N', 'n,m', 'eu', 'pronome clítico', 'N ka sabe undi el sta.'),
+(1, 4, 'bu', 'bo', 'tu', 'pronome clítico', 'Bu nomi é modi?'),
+(1, 4, 'el', 'ele,ela', 'ele / ela', 'pronome pessoal', 'El ta trabadja na Praia.'),
+(1, 4, 'nu', 'no,nos', 'nós', 'pronome clítico', 'Nu bai skola sedu.'),
+(1, 4, 'nhos', 'nhôs,vocês', 'vocês / vós', 'pronome pessoal', 'Nhos sta konvidadu pa festa.'),
+(1, 4, 'es', 'eles,elas', 'eles / elas', 'pronome pessoal', 'Es dja txiga di viadji.'),
+(1, 4, 'nha', 'minha,meu', 'meu / minha', 'determinante possessivo', 'Nha pai sta na trabadju.'),
+(1, 4, 'kel', 'aquele,aquela', 'aquele / aquela / o', 'determinante demonstrativo', 'Kel livru li é di studu.'),
+
+-- Partículas Aspectuais e Negação (Veiga 1995 / Baptista 2002)
+(1, 4, 'ta', 'tá', 'partícula de presente / habitual', 'partícula aspectual', 'Nu ta papia Kriolu tudu dia.'),
+(1, 4, 'sta', 'stá,esta,estou', 'estar (estado / progressivo)', 'partícula aspectual', 'Katxupa sta txeu sabi.'),
+(1, 4, 'ba', 'bá', 'partícula de anterioridade (passado)', 'partícula aspectual', 'N konxeba kel lugar la.'),
+(1, 4, 'dja', 'ja,já', 'já', 'advérbio / marcador', 'Dja N txiga kaza.'),
+(1, 4, 'ka', 'ca,não,nao', 'não', 'advérbio de negação', 'N ka ten medu.'),
+
+-- Verbos Frequentes (Lang 2012 / Quint 1999)
+(1, 2, 'papia', 'papiar,falar', 'falar', 'verbo', 'Nu ta papia Kriolu ku orgulhu.'),
+(1, 2, 'odja', 'olhar,oja', 'ver / olhar', 'verbo', 'Odja kel mar bunitu li.'),
+(1, 2, 'kume', 'comer,cumê', 'comer', 'verbo', 'Nu bai kume katxupa.'),
+(1, 2, 'bebe', 'beber,bebê', 'beber', 'verbo', 'Bebe agu fresku.'),
+(1, 2, 'txiga', 'chegar,tchiga', 'chegar', 'verbo', 'Avion dja txiga na aeroportu.'),
+(1, 2, 'bai', 'ir,vai', 'ir', 'verbo', 'N bai merkadu sedu.'),
+(1, 2, 'ben', 'vem,vir', 'vir', 'verbo', 'Ben li faxi!'),
+(1, 2, 'djuda', 'ajudar,ajuda', 'ajudar', 'verbo', 'Bu pode djuda-m na trabadju?'),
+(1, 2, 'trabadja', 'trabalhar,trabaja', 'trabalhar', 'verbo', 'El ta trabadja na universidadi.'),
+(1, 2, 'studa', 'estudar,estuda', 'estudar', 'verbo', 'Nu sta ta studa pa izami.'),
+(1, 2, 'skrebi', 'escrever,escreve', 'escrever', 'verbo', 'Skrebi na grafia ALUPEC.'),
+(1, 2, 'le', 'ler,lê', 'ler', 'verbo', 'Gosi nu ta le un testu.'),
+(1, 2, 'sabi', 'saber,sabe', 'saber / bom', 'verbo / adjetivo', 'N ka sabi si el ta ben.'),
+(1, 2, 'kre', 'querer,quer,kê', 'querer', 'verbo', 'N kre prende más sobri língua.'),
+(1, 2, 'ten', 'tem,ter', 'ter', 'verbo', 'Kabu Verdi ten txeu morabeza.'),
+(1, 2, 'fazi', 'fazer,faze', 'fazer', 'verbo', 'Kuzê ki bu sta ta fazi?'),
+(1, 2, 'durmi', 'dormir,durme', 'dormir', 'verbo', 'Mininu dja bai durmi.'),
+(1, 2, 'kanta', 'cantar', 'cantar', 'verbo', 'Es ta kanta morna ku koladera.'),
+(1, 2, 'dansa', 'dançar', 'dançar', 'verbo', 'Nu bai dansa funaná.'),
+
+-- Substantivos Essenciais (Lang 2012 / Quint 1999)
+(1, 2, 'kaza', 'casa,kasa', 'casa', 'substantivo', 'Nha kaza fika na Praia.'),
+(1, 2, 'morabeza', 'morabesa', 'hospitalidade / simpatia', 'substantivo', 'Morabeza é marka di Kabu Verdi.'),
+(1, 2, 'mudjer', 'mulher,mujer', 'mulher', 'substantivo', 'Kel mudjer é prufesora.'),
+(1, 2, 'omi', 'homem,home', 'homem', 'substantivo', 'Kel omi ta trabadja na mar.'),
+(1, 2, 'mininu', 'menino,minino', 'menino / criança', 'substantivo', 'Mininu sta ta brinka na rúa.'),
+(1, 2, 'djenti', 'genti,gente', 'gente / pessoas', 'substantivo', 'Ten txeu djenti na prasa.'),
+(1, 2, 'skola', 'escola,iscola', 'escola', 'substantivo', 'Studanti bai pa skola.'),
+(1, 2, 'trabadju', 'trabalho,trabaju', 'trabalho', 'substantivo', 'Trabadju di oji dja kaba.'),
+(1, 2, 'kumida', 'comida,cumida', 'comida', 'substantivo', 'Kumida sta prontu na meza.'),
+(1, 2, 'agu', 'água,agua', 'água', 'substantivo', 'Agu di txuba é inportanti.'),
+(1, 2, 'sol', 'sol', 'sol', 'substantivo', 'Sol sta kenti oji.'),
+(1, 2, 'txuba', 'chuva,tchuba', 'chuva', 'substantivo', 'Txuba kai na Setembru.'),
+(1, 2, 'fomi', 'fome,fome', 'fome', 'substantivo', 'N sta ku fomi.'),
+(1, 2, 'sedi', 'sede', 'sede', 'substantivo', 'Bebe agu pa mata sedi.'),
+(1, 2, 'amigu', 'amigo,amigo', 'amigo', 'substantivo', 'El é nha midjor amigu.'),
+(1, 2, 'família', 'familia', 'família', 'substantivo', 'Família sta reunidu na kaza.'),
+(1, 2, 'pai', 'pai', 'pai', 'substantivo', 'Nha pai ta mora na Santiago.'),
+(1, 2, 'mai', 'mãe,mae', 'mãe', 'substantivo', 'Nha mai fazi katxupa.'),
+(1, 2, 'fidju', 'filho,fiju', 'filho', 'substantivo', 'El ten dos fidju.'),
+(1, 2, 'livru', 'livro,livro', 'livro', 'substantivo', 'Kel livru li ta splika ALUPEC.'),
+(1, 2, 'língua', 'lingua', 'língua', 'substantivo', 'Língua kabuverdianu ten rikéza.'),
+(1, 2, 'tera', 'terra', 'terra / país', 'substantivo', 'Nha tera é Kabu Verdi.'),
+(1, 2, 'mar', 'mar', 'mar', 'substantivo', 'Mar di Tarrafal é kalmu.'),
+(1, 2, 'bentu', 'vento,bento', 'vento', 'substantivo', 'Oji sta ta sopra txeu bentu.'),
+(1, 2, 'kafé', 'cafe,kafe', 'café', 'substantivo', 'Kafé di Fogu ten bon aroma.'),
+(1, 2, 'pó', 'po', 'pau / árvore / madeira', 'substantivo', 'Kel pó di mangera da txeu sonbra.'),
+(1, 2, 'avó', 'avo', 'avó', 'substantivo', 'Nha avó ta konta stória.'),
+(1, 2, 'sidadi', 'cidade,cidad', 'cidade', 'substantivo', 'Sidadi di Praia sta ta krese.'),
+(1, 2, 'korason', 'coração,coracao', 'coração', 'substantivo', 'Kabu Verdi sta na nha korason.'),
+(1, 2, 'sabura', 'sabura', 'alegria / prazer / bem-estar', 'substantivo', 'Oji nu sta ku txeu sabura.'),
+(1, 2, 'sodadi', 'saudade,sodade', 'saudade', 'substantivo', 'N ten txeu sodadi di nha tera.'),
+
+-- Adjetivos, Advérbios e Conectores (Quint 1999 / Veiga 1995)
+(1, 3, 'txeu', 'tcheu,cheu,muito', 'muito / muitos', 'advérbio / quantificador', 'Oji ten txeu sol.'),
+(1, 3, 'poku', 'pouco,poco', 'pouco', 'advérbio / quantificador', 'Da-m sô un poku di agu.'),
+(1, 3, 'dretu', 'direito,dreto', 'bem / correto / direito', 'advérbio / adjetivo', 'Tudu sta ta kore dretu.'),
+(1, 3, 'bunitu', 'bonito,bunito', 'bonito', 'adjetivo', 'Kel lugar li é txeu bunitu.'),
+(1, 3, 'grandi', 'grande', 'grande', 'adjetivo', 'Santiago é ilha más grandi.'),
+(1, 3, 'pikenu', 'pequeno,pikeno', 'pequeno', 'adjetivo', 'Un livru pikenu mas útil.'),
+(1, 3, 'kenti', 'quente,kente', 'quente', 'adjetivo', 'Kafé sta kenti.'),
+(1, 3, 'fresku', 'fresco,fresko', 'fresco / frio', 'adjetivo', 'Agu fresku di poti.'),
+(1, 3, 'oji', 'hoje,oje', 'hoje', 'advérbio', 'Oji nu ten aula di LPM II.'),
+(1, 3, 'manhan', 'amanhã,manha', 'amanhã', 'advérbio', 'Manhan nu ta aprezenta prujetu.'),
+(1, 3, 'gosi', 'agora,goci', 'agora', 'advérbio', 'Gosi sistema sta ta funsiona.'),
+(1, 3, 'ku', 'com,cu', 'com', 'preposição', 'N sta ku nha kolegas.'),
+(1, 3, 'na', 'em,no,na', 'em / no / na', 'preposição', 'Nu sta na universidadi.'),
+(1, 3, 'pa', 'para,pra', 'para', 'preposição', 'Kriadu pa studantis.');
+
+-- =====================================================================
+-- Expansão lexical (LPM II): vocabulário funcional, quotidiano, família,
+-- saúde, escola, trabalho, comida, transportes, números e cores.
+-- Fontes: Lang (2012), Quint (1999) e Veiga (1995 / 2002).
+-- =====================================================================
+INSERT INTO entradas_dicionario (variante_id, fonte_id, kriolu_alupec, grafias_informais, portugues, classe_gramatical, exemplo_uso) VALUES
+-- Palavras funcionais e interrogativas
+(1, 3, 'un', 'um,uma,uns,umas', 'um / uma / uns / umas', 'determinante indefinido', 'N kre un kafe.'),
+(1, 3, 'di', 'de,do,da,dos,das', 'de / do / da / dos / das', 'preposição', 'N ben di Praia.'),
+(1, 4, 'ki', 'que,q', 'que', 'conjunção / pronome relativo', 'N sabi ki bu ta ben.'),
+(1, 3, 'ma', 'mas', 'mas', 'conjunção', 'N kre bai, ma N ka ten tempu.'),
+(1, 3, 'i', 'e', 'e', 'conjunção', 'Nha pai i nha mai ta mora na Praia.'),
+(1, 3, 'sim', 'sim', 'sim', 'advérbio', 'Sim, N sta dretu.'),
+(1, 3, 'la', 'lá,la', 'lá', 'advérbio', 'El sta la.'),
+(1, 3, 'li', 'aqui,li', 'aqui', 'advérbio', 'Ben li, pur favor.'),
+(1, 3, 'tanbé', 'também,tambem', 'também', 'advérbio', 'N tanbé ta studa.'),
+(1, 3, 'sô', 'só,so', 'só', 'advérbio', 'N ten sô un livru.'),
+(1, 3, 'más', 'mais', 'mais', 'advérbio', 'N kre más agu.'),
+(1, 3, 'inda', 'ainda', 'ainda', 'advérbio', 'El inda sta ta trabadja.'),
+(1, 3, 'onti', 'ontem', 'ontem', 'advérbio', 'Onti nu bai praia.'),
+(1, 3, 'dipos', 'depois', 'depois', 'advérbio', 'Dipos nu ta papia.'),
+(1, 4, 'pamodi', 'porque,por que', 'porque', 'conjunção', 'N ka bai pamodi N sta doenti.'),
+(1, 4, 'kuzê', 'o que,o quê', 'o que', 'pronome interrogativo', 'Kuzê ki bu sta ta fazi?'),
+(1, 4, 'ken', 'quem', 'quem', 'pronome interrogativo', 'Ken ki é el?'),
+(1, 3, 'undi', 'onde', 'onde', 'advérbio interrogativo', 'Undi ki bu mora?'),
+(1, 3, 'kuandu', 'quando', 'quando', 'advérbio interrogativo', 'Kuandu ki bu ta ben?'),
+(1, 3, 'kantu', 'quanto', 'quanto', 'pronome interrogativo', 'Kantu ki é?'),
+
+-- Números cardinais
+(1, 3, 'dos', 'dois,duas', 'dois / duas', 'numeral', 'N ten dos fidju.'),
+(1, 3, 'tres', 'três,tres', 'três', 'numeral', 'Nu ten tres livru.'),
+(1, 3, 'kuatru', 'quatro', 'quatro', 'numeral', 'Ten kuatru persona na kaza.'),
+(1, 3, 'sinku', 'cinco', 'cinco', 'numeral', 'N ta kanta sinku kanson.'),
+(1, 3, 'seis', 'seis', 'seis', 'numeral', 'El ten seis anu.'),
+(1, 3, 'seti', 'sete', 'sete', 'numeral', 'Simana ten seti dia.'),
+(1, 3, 'oitu', 'oito', 'oito', 'numeral', 'Nu ta trabadja oitu ora.'),
+(1, 3, 'novi', 'nove', 'nove', 'numeral', 'N ta bai novi ora.'),
+(1, 3, 'dés', 'dez', 'dez', 'numeral', 'N ten dés livru.'),
+(1, 3, 'binti', 'vinte', 'vinte', 'numeral', 'El ten binti anu.'),
+
+-- Dias da semana
+(1, 2, 'segunda', 'segunda-feira,segunda', 'segunda-feira', 'substantivo', 'Segunda nu ta bai skola.'),
+(1, 2, 'tersa', 'terça-feira,terca', 'terça-feira', 'substantivo', 'Tersa nu ten reunion.'),
+(1, 2, 'kwarta', 'quarta-feira,quarta', 'quarta-feira', 'substantivo', 'Kwarta nu ta studa.'),
+(1, 2, 'kinta', 'quinta-feira,quinta', 'quinta-feira', 'substantivo', 'Kinta nu ta bai merkadu.'),
+(1, 2, 'sexta', 'sexta-feira,sexta', 'sexta-feira', 'substantivo', 'Sexta nu ta sai sedu.'),
+(1, 2, 'sábadu', 'sábado,sabado', 'sábado', 'substantivo', 'Sábadu nu ta bai praia.'),
+(1, 2, 'dumingu', 'domingo', 'domingo', 'substantivo', 'Dumingu é dia di família.'),
+
+-- Comida e mesa
+(1, 2, 'pon', 'pão,pao', 'pão', 'substantivo', 'N ta kume pon ku keiju.'),
+(1, 2, 'leti', 'leite', 'leite', 'substantivo', 'Bebe leti kenti.'),
+(1, 2, 'keiju', 'queijo', 'queijo', 'substantivo', 'N gosta di keiju.'),
+(1, 2, 'arós', 'arroz,aros', 'arroz', 'substantivo', 'Nu ta kume arós ku pexi.'),
+(1, 2, 'pexi', 'peixe', 'peixe', 'substantivo', 'Pexi di mar é fresku.'),
+(1, 2, 'karni', 'carne', 'carne', 'substantivo', 'N ka ta kume karni.'),
+(1, 2, 'galinha', 'galinha', 'galinha', 'substantivo', 'Galinha sta na kintal.'),
+(1, 2, 'ovu', 'ovo', 'ovo', 'substantivo', 'N ta kume un ovu.'),
+(1, 2, 'banana', 'banana', 'banana', 'substantivo', 'Banana é fruta sabi.'),
+(1, 2, 'sukar', 'açúcar,acucar', 'açúcar', 'substantivo', 'N kre sukar na kafé.'),
+(1, 2, 'sal', 'sal', 'sal', 'substantivo', 'Pon ten sal.'),
+(1, 2, 'meza', 'mesa', 'mesa', 'substantivo', 'Livru sta na meza.'),
+
+-- Lugares, transportes e dinheiro
+(1, 2, 'merkadu', 'mercado', 'mercado', 'substantivo', 'Nu ta bai merkadu.'),
+(1, 2, 'loja', 'loja', 'loja', 'substantivo', 'Loja sta fechadu.'),
+(1, 2, 'banku', 'banco', 'banco', 'substantivo', 'N ta bai banku.'),
+(1, 2, 'ospital', 'hospital', 'hospital', 'substantivo', 'El sta na ospital.'),
+(1, 2, 'farmasia', 'farmácia,farmacia', 'farmácia', 'substantivo', 'N ta bai farmasia.'),
+(1, 2, 'universidadi', 'universidade', 'universidade', 'substantivo', 'Nu ta studa na universidadi.'),
+(1, 2, 'biblioteka', 'biblioteca', 'biblioteca', 'substantivo', 'Livru sta na biblioteka.'),
+(1, 2, 'karu', 'carro', 'carro', 'substantivo', 'Nha karu é novu.'),
+(1, 2, 'avion', 'avião,aviao', 'avião', 'substantivo', 'Avion ta txiga sedu.'),
+(1, 2, 'kaminhu', 'caminho', 'caminho', 'substantivo', 'Kaminhu pa praia é longi.'),
+(1, 2, 'praia', 'praia', 'praia', 'substantivo', 'Nu ta bai praia.'),
+(1, 2, 'dinheru', 'dinheiro', 'dinheiro', 'substantivo', 'N ka ten dinheru.'),
+
+-- Corpo e saúde
+(1, 2, 'kabesa', 'cabeça,cabeca', 'cabeça', 'substantivo', 'Nha kabesa ta doi.'),
+(1, 2, 'olhu', 'olho', 'olho', 'substantivo', 'El ten olhu bonitu.'),
+(1, 2, 'boka', 'boca', 'boca', 'substantivo', 'Boka sta seku.'),
+(1, 2, 'denti', 'dente', 'dente', 'substantivo', 'Nha denti ta doi.'),
+(1, 2, 'mam', 'mão,mao', 'mão', 'substantivo', 'Lava bu mam.'),
+(1, 2, 'pé', 'pé,pe', 'pé', 'substantivo', 'Nha pé sta kansadu.'),
+(1, 2, 'barriga', 'barriga', 'barriga', 'substantivo', 'Nha barriga sta txeu.'),
+(1, 2, 'dor', 'dor', 'dor', 'substantivo', 'N ten dor na kabesa.'),
+(1, 3, 'doenti', 'doente', 'doente', 'adjetivo', 'El sta doenti.'),
+(1, 2, 'mediku', 'médico,medico', 'médico', 'substantivo', 'N ta bai mediku.'),
+
+-- Família e pessoas
+(1, 2, 'fidja', 'filha', 'filha', 'substantivo', 'El ten un fidja.'),
+(1, 2, 'irmon', 'irmão,irmao', 'irmão', 'substantivo', 'Nha irmon mora na Praia.'),
+(1, 2, 'irmã', 'irmã,irma', 'irmã', 'substantivo', 'Nha irmã ta studa.'),
+(1, 2, 'avô', 'avô,avo', 'avô', 'substantivo', 'Nha avô ta konta stória.'),
+(1, 2, 'tiu', 'tio', 'tio', 'substantivo', 'Nha tiu sta li.'),
+(1, 2, 'tia', 'tia', 'tia', 'substantivo', 'Nha tia ta fazi katxupa.'),
+(1, 2, 'primu', 'primo', 'primo', 'substantivo', 'Nha primu ta trabadja na banku.'),
+(1, 2, 'prima', 'prima', 'prima', 'substantivo', 'Nha prima ta kanta.'),
+(1, 2, 'amiga', 'amiga', 'amiga', 'substantivo', 'El é nha amiga.'),
+(1, 2, 'minina', 'menina', 'menina', 'substantivo', 'Minina sta ta brinka.'),
+
+-- Adjetivos e cores
+(1, 3, 'friu', 'frio', 'frio', 'adjetivo', 'Agu sta friu.'),
+(1, 3, 'novu', 'novo', 'novo', 'adjetivo', 'Nha karu é novu.'),
+(1, 3, 'bedju', 'velho', 'velho', 'adjetivo', 'Kel kaza é bedju.'),
+(1, 3, 'bon', 'bom', 'bom', 'adjetivo', 'El é un bon amigu.'),
+(1, 3, 'mau', 'mau', 'mau', 'adjetivo', 'Tempu sta mau.'),
+(1, 3, 'feiu', 'feio', 'feio', 'adjetivo', 'Kel kaza é feiu.'),
+(1, 3, 'longi', 'longe', 'longe', 'adjetivo / advérbio', 'Skola sta longi.'),
+(1, 3, 'altu', 'alto', 'alto', 'adjetivo', 'El é altu.'),
+(1, 3, 'forti', 'forte', 'forte', 'adjetivo', 'Bentu sta forti.'),
+(1, 3, 'felis', 'feliz', 'feliz', 'adjetivo', 'N sta felis.'),
+(1, 3, 'tristi', 'triste', 'triste', 'adjetivo', 'El sta tristi.'),
+(1, 3, 'kansadu', 'cansado', 'cansado', 'adjetivo', 'N sta kansadu.'),
+
+-- Verbos frequentes
+(1, 2, 'obi', 'ouvir,escuta,escute', 'ouvir', 'verbo', 'N ta obi músika.'),
+(1, 2, 'sai', 'sair', 'sair', 'verbo', 'Nu ta sai sedu.'),
+(1, 2, 'entra', 'entrar', 'entrar', 'verbo', 'Entra na kaza.'),
+(1, 2, 'fika', 'ficar', 'ficar', 'verbo', 'N ta fika na kaza.'),
+(1, 2, 'mora', 'morar', 'morar', 'verbo', 'N mora na Praia.'),
+(1, 2, 'brinka', 'brincar', 'brincar', 'verbo', 'Mininu ta brinka na rua.'),
+(1, 2, 'kore', 'correr', 'correr', 'verbo', 'El ta kore na praia.'),
+(1, 2, 'pidi', 'pedir', 'pedir', 'verbo', 'N ta pidi un kafe.'),
+(1, 2, 'da', 'dar', 'dar', 'verbo', 'Da-m un livru.'),
+(1, 2, 'toma', 'tomar', 'tomar', 'verbo', 'N ta toma kafé.'),
+(1, 2, 'podi', 'poder', 'poder', 'verbo', 'Bu podi djuda-m?'),
+(1, 2, 'gosta', 'gostar', 'gostar', 'verbo', 'N gosta di katxupa.'),
+(1, 2, 'kumpra', 'comprar', 'comprar', 'verbo', 'Nu ta kumpra pexi.'),
+(1, 2, 'paga', 'pagar', 'pagar', 'verbo', 'N ta paga konta.'),
+(1, 2, 'abri', 'abrir', 'abrir', 'verbo', 'Abri porta, pur favor.'),
+(1, 2, 'fecha', 'fechar', 'fechar', 'verbo', 'Fecha janela.'),
+(1, 2, 'presiza', 'precisar', 'precisar', 'verbo', 'N presiza djuda.'),
+(1, 2, 'komesa', 'começar,comecar', 'começar', 'verbo', 'Nu ta komesa gosi.'),
+(1, 2, 'kaba', 'acabar', 'acabar', 'verbo', 'Trabadju dja kaba.'),
+(1, 2, 'spera', 'esperar', 'esperar', 'verbo', 'Spera un minutu.'),
+
+-- Léxico cultural e expressões completas
+(1, 2, 'kriolu', 'crioulo', 'crioulo / língua cabo-verdiana', 'substantivo / adjetivo', 'Nu ta papia kriolu.'),
+(1, 2, 'katxupa', 'cachupa', 'cachupa', 'substantivo', 'Nha mai ta fazi katxupa.'),
+(1, 4, 'N sta ku fomi', 'n sta ku fomi,m sta ku fomi', 'estou com fome', 'expressão', 'N sta ku fomi oji.'),
+(1, 4, 'N ta bai skola', 'n ta bai skola', 'vou à escola', 'expressão', 'N ta bai skola sedu.'),
+(1, 4, 'N ka ta bai trabadju', 'n ka ta bai trabadju', 'não vou ao trabalho', 'expressão', 'N ka ta bai trabadju oji.'),
+(1, 4, 'Bu sta dretu', 'bu sta dretu,bo sta dretu', 'estás bem', 'expressão', 'Oi, bu sta dretu?'),
+(1, 4, 'Nu ta papia kriolu', 'nu ta papia kriolu', 'nós falamos crioulo', 'expressão', 'Nu ta papia kriolu na kaza.'),
+(1, 2, 'Es dja txiga kaza', 'es dja txiga kaza', 'eles já chegaram a casa', 'expressão', 'Es dja txiga kaza.'),
+(1, 2, 'Nha mai ta fazi katxupa', 'nha mai ta fazi katxupa', 'a minha mãe faz cachupa', 'expressão', 'Nha mai ta fazi katxupa dumingu.'),
+(1, 2, 'N kre kume un poku di agu', 'n kre kume un poku di agu', 'quero comer um pouco de água', 'expressão', 'N kre kume un poku di agu.'),
+(1, 4, 'N ten fomi', 'n ten fomi', 'tenho fome', 'expressão', 'N ten fomi gosi.'),
+(1, 4, 'N ten sedi', 'n ten sedi', 'tenho sede', 'expressão', 'N ten sedi.'),
+(1, 4, 'N sta kansadu', 'n sta kansadu,m sta kansadu', 'estou cansado', 'expressão', 'N sta kansadu di trabadja.'),
+(1, 4, 'N mora na Praia', 'n mora na praia', 'moro na Praia', 'expressão', 'N mora na Praia.'),
+(1, 4, 'N gosta di katxupa', 'n gosta di katxupa', 'gosto de cachupa', 'expressão', 'N gosta di katxupa.'),
+(1, 2, 'tempu', 'tempo', 'tempo', 'substantivo', 'N ka ten tempu oji.'),
+(1, 2, 'músika', 'música,musica,muzika', 'música', 'substantivo', 'El ta obi músika.'),
+(1, 2, 'konta', 'conta,fatura', 'conta / fatura', 'substantivo', 'N ta paga konta.'),
+(1, 2, 'rua', 'rua', 'rua', 'substantivo', 'Mininu ta brinka na rua.'),
+(1, 2, 'porta', 'porta', 'porta', 'substantivo', 'Abri porta, pur favor.'),
+(1, 2, 'janela', 'janela', 'janela', 'substantivo', 'Fecha janela.'),
+(1, 2, 'kama', 'cama', 'cama', 'substantivo', 'Mininu sta na kama.'),
+(1, 2, 'kadera', 'cadeira', 'cadeira', 'substantivo', 'Senta na kadera.'),
+(1, 2, 'kozinha', 'cozinha', 'cozinha', 'substantivo', 'Nha mai sta na kozinha.'),
+(1, 2, 'banhu', 'banho', 'banho', 'substantivo', 'N ta toma banhu sedu.');

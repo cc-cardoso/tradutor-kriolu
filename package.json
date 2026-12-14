@@ -1,0 +1,28 @@
+{
+  "name": "tradutor-kriolu-alupec",
+  "version": "1.0.0",
+  "description": "Tradutor de Kriolu (Variante de Santiago / ALUPEC) estilo Google Tradutor com fundamentação linguística — LPM II (Uni-CV / FCT)",
+  "main": "src/server.js",
+  "scripts": {
+    "db:init": "node database/init.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node tests/poc_50_palavras.test.js",
+    "test:falhas": "node tests/falhas_latencia.test.js",
+    "test:frases": "node tests/frases.test.js"
+  },
+  "keywords": [
+    "kriolu",
+    "alupec",
+    "cabo-verde",
+    "santiago",
+    "unicv",
+    "lpm2"
+  ],
+  "author": "César Augusto Correia Cardoso",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tradutor Kriolu — ALUPEC (Santiago)</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <link rel="apple-touch-icon" href="logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="logo.jpeg" class="brand-logo" alt="Logótipo Tradutor Kriolu" />
+        <div class="brand-text">
+          <span class="brand-title">Tradutor <strong>Kriolu</strong></span>
+          <span class="brand-subtitle">Variante de Santiago • Norma Oficial ALUPEC</span>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Ações principais">
+        <button type="button" id="btn-abrir-regras" class="btn-outline">
+          Base Legal &amp; Regras
+        </button>
+        <button type="button" id="btn-abrir-sugestao" class="btn-primary">
+          + Sugerir Palavra
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Contentor Principal estilo Google Tradutor -->
+    <section class="translator-card" aria-label="Área de tradução bidirecional">
+      <!-- Barra de Idiomas -->
+      <div class="lang-header">
+        <div class="lang-tab-group">
+          <span id="label-origem" class="lang-tab active">Kriolu (Santiago)</span>
+          <span id="badge-modo-origem" class="lang-pill">Escrita Livre / ALUPEC</span>
+        </div>
+
+        <button
+          type="button"
+          id="btn-trocar"
+          class="btn-swap"
+          title="Inverter idiomas (Ctrl+Shift+S)"
+          aria-label="Inverter direção da tradução"
+        >
+          ⇄
+        </button>
+
+        <div class="lang-tab-group lang-tab-right">
+          <span id="label-destino" class="lang-tab active">Português</span>
+          <span id="badge-modo-destino" class="lang-pill pill-emerald">Tradução Verificada</span>
+        </div>
+      </div>
+
+      <!-- Grelha Dual-Pane -->
+      <div class="panes-grid">
+        <!-- Painel Esquerdo: Origem -->
+        <div class="pane pane-source">
+          <div class="pane-editor">
+            <textarea
+              id="input-texto"
+              maxlength="500"
+              spellcheck="false"
+              placeholder="Skrebi ou kola testu li... (ex.: n sta ku tcheu fomi)"
+              aria-label="Texto de origem"
+            ></textarea>
+            <button
+              type="button"
+              id="btn-limpar"
+              class="btn-clear oculto"
+              title="Limpar texto"
+              aria-label="Limpar texto"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Faixa de Normalização Ortográfica ALUPEC -->
+          <div id="banner-alupec" class="alupec-callout oculto" role="region" aria-label="Sugestão ortográfica ALUPEC">
+            <div class="alupec-callout-info">
+              <span class="callout-tag">ALUPEC Oficial</span>
+              <strong id="sugestao-alupec-texto" class="callout-text"></strong>
+            </div>
+            <div class="alupec-callout-actions">
+              <button type="button" id="btn-aplicar-alupec" class="btn-apply-alupec">Aplicar grafia</button>
+              <button type="button" id="btn-ver-regras-aplicadas" class="btn-audit-rules">Auditar regras</button>
+            </div>
+          </div>
+
+          <div class="pane-footer">
+            <div class="examples-bar">
+              <span class="examples-label">Exemplos:</span>
+              <button type="button" class="example-chip" data-dir="kriolu-pt" data-texto="n sta ku tcheu fomi">n sta ku tcheu fomi</button>
+              <button type="button" class="example-chip" data-dir="kriolu-pt" data-texto="tchuba kai na sidadi">tchuba kai na sidadi</button>
+              <button type="button" class="example-chip" data-dir="kriolu-pt" data-texto="Kabu Verdi ten morabesa">morabesa</button>
+              <button type="button" class="example-chip" data-dir="pt-kriolu" data-texto="A minha casa">A minha casa</button>
+            </div>
+            <span id="contador-caracteres" class="char-counter">0 / 500</span>
+          </div>
+        </div>
+
+        <!-- Painel Direito: Destino -->
+        <div class="pane pane-target">
+          <div class="pane-editor">
+            <div id="output-traducao" class="output-display placeholder-state" aria-live="polite">
+              Traduson ta parse li...
+            </div>
+          </div>
+
+          <!-- Painel de Termos Desconhecidos / Sugestões Levenshtein -->
+          <div id="painel-desconhecidas" class="unknown-callout oculto"></div>
+
+          <div class="pane-footer">
+            <span class="legal-footnote">DL n.º 67/98 &amp; DL n.º 8/2009</span>
+            <div class="copy-group">
+              <button type="button" id="btn-copiar-alupec" class="btn-secondary-sm oculto">Copiar ALUPEC</button>
+              <button type="button" id="btn-copiar" class="btn-primary-sm oculto">Copiar tradução</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gaveta Expansível: Auditoria Fonética & Base Teórica -->
+    <section id="painel-detalhes-regras" class="audit-panel oculto" aria-label="Auditoria das regras aplicadas">
+      <div class="audit-header">
+        <div>
+          <h2>Auditoria Fonética &amp; Morfossintática</h2>
+          <p>Cada transformação aplicada pelo motor determinístico com a respetiva fundamentação.</p>
+        </div>
+        <button type="button" id="btn-fechar-detalhes" class="btn-clear" aria-label="Fechar auditoria">✕</button>
+      </div>
+      <div id="lista-regras-aplicadas" class="audit-grid"></div>
+    </section>
+
+    <!-- Strip de Análise Lexicográfica Palavra a Palavra -->
+    <section id="painel-analise-tokens" class="lexicon-strip oculto" aria-label="Análise gramatical e fontes">
+      <div class="lexicon-strip-header">
+        <h3>Análise Gramatical &amp; Fontes Lexicográficas</h3>
+        <span class="lexicon-hint">Clica num termo para ver o exemplo de uso e a obra de referência</span>
+      </div>
+      <div id="lista-tokens-analise" class="tokens-row"></div>
+      <div id="cartao-detalhe-token" class="token-inspector oculto"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Sugerir Nova Palavra (Ética & Minimização de Dados CNPD) -->
+  <dialog id="modal-sugestao" class="modal">
+    <form id="form-sugestao" class="modal-box">
+      <div class="modal-header">
+        <h2>Contribuir para o Léxico (Santiago)</h2>
+        <button type="button" id="btn-fechar-modal" class="btn-clear">✕</button>
+      </div>
+      <p class="modal-desc">
+        Sugere um vocábulo ou expressão para revisão. Em conformidade com a CNPD de Cabo Verde, não recolhemos nome, e-mail nem dados pessoais.
+      </p>
+
+      <label for="termoKriolu">Termo em Kriolu (variante de Santiago)</label>
+      <input type="text" id="termoKriolu" placeholder="Ex.: katxupa" required />
+
+      <label for="traducaoPortugues">Equivalente em Português</label>
+      <input type="text" id="traducaoPortugues" placeholder="Ex.: prato tradicional cabo-verdiano" required />
+
+      <label for="contextoUso">Frase de contexto (opcional)</label>
+      <input type="text" id="contextoUso" placeholder="Ex.: Oji nu kume katxupa na kaza." />
+
+      <div class="modal-footer">
+        <button type="button" id="btn-cancelar-modal" class="btn-outline">Cancelar</button>
+        <button type="submit" class="btn-primary">Submeter Sugestão</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Regras ALUPEC e Referências Académicas -->
+  <dialog id="modal-regras" class="modal modal-wide">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Fundamentação Legal &amp; Regras ALUPEC</h2>
+        <button type="button" id="btn-fechar-modal-regras" class="btn-clear">✕</button>
+      </div>
+      <p class="modal-desc">
+        Regras fonológicas ativas no motor e obras lexicográficas utilizadas na construção da base de dados.
+      </p>
+      <div id="conteudo-fontes-legais" class="sources-box"></div>
+      <h3 class="modal-section-title">Regras Fonéticas Determinísticas (Ordem de Execução)</h3>
+      <div id="conteudo-todas-regras" class="audit-grid"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast oculto" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
