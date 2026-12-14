@@ -67,6 +67,8 @@ vercel login
 vercel --prod
 ```
 
+O projeto Vercel está ligado a este repositório. **Qualquer push na branch `main` cria automaticamente um novo deploy de produção.** O deploy manual via CLI (`vercel --prod`) continua disponível para situações pontuais.
+
 `vercel.json` encaminha todos os pedidos para `src/server.js`, que exporta um handler `@vercel/node`. O Express continua a servir `public/` (HTML, CSS, JS e logótipo) e as rotas `/api/*`.
 
 Variáveis de ambiente: nenhuma é obrigatória. Opcionalmente, `DB_PATH` permite indicar outro caminho para a base SQLite (em local, por omissão, `database/kriolu_alupec.sqlite`).
