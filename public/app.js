@@ -3,6 +3,7 @@ let ultimaGrafiaAlupec = '';
 let ultimaTraducaoLimpa = '';
 let tokensAtuais = [];
 let debounceTimer = null;
+let controladorBusca = null;
 
 const inputTexto = document.getElementById('input-texto');
 const outputTraducao = document.getElementById('output-traducao');
@@ -139,6 +140,10 @@ listaTokensAnalise.addEventListener('click', (e) => {
 });
 
 async function executarTraducao() {
+  // Cancelar pedido anterior para evitar respostas desatualizadas sobrescreverem a mais recente.
+  if (controladorBusca) controladorBusca.abort();
+  controladorBusca = new AbortController();
+
   const texto = inputTexto.value.trim();
   contadorCaracteres.textContent = `${inputTexto.value.length} / 500`;
 
@@ -151,7 +156,8 @@ async function executarTraducao() {
 
   try {
     const res = await fetch(
-      `/api/traduzir?q=${encodeURIComponent(texto)}&direcao=${encodeURIComponent(direcaoAtual)}`
+      `/api/traduzir?q=${encodeURIComponent(texto)}&direcao=${encodeURIComponent(direcaoAtual)}`,
+      { signal: controladorBusca.signal }
     );
     const dados = await res.json();
 
@@ -228,10 +234,105 @@ async function executarTraducao() {
       painelDesconhecidas.classList.add('oculto');
     }
   } catch (err) {
+    if (err.name === 'AbortError') return;
     outputTraducao.textContent = 'Falha de ligação ao servidor local.';
     outputTraducao.classList.add('placeholder-state');
+  } finally {
+    sincronizarUrl(texto);
+    guardarNoHistorico(texto);
   }
 }
+
+// Partilha: ?q=...&direcao=... na barra de endereço.
+function sincronizarUrl(texto) {
+  if (!texto) return;
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('q', texto);
+    url.searchParams.set('direcao', direcaoAtual);
+    history.replaceState(null, '', url.toString());
+  } catch (_) { /* URL inválida: ignorar */ }
+}
+
+function carregarDaUrl() {
+  try {
+    const url = new URL(location.href);
+    const q = url.searchParams.get('q');
+    const dir = url.searchParams.get('direcao');
+    if (q) {
+      direcaoAtual = dir === 'pt-kriolu' ? 'pt-kriolu' : 'kriolu-pt';
+      inputTexto.value = q.slice(0, 500);
+      atualizarCabecalhoIdiomas();
+      executarTraducao();
+    }
+  } catch (_) { /* ignorar */ }
+}
+
+// Histórico local (apenas termos consultados; nenhum dado pessoal).
+const HISTORICO_KEY = 'tradutor-kriolu-historico';
+function guardarNoHistorico(texto) {
+  if (!texto) return;
+  try {
+    const atual = JSON.parse(localStorage.getItem(HISTORICO_KEY) || '[]');
+    const novo = [texto, ...atual.filter((t) => t !== texto)].slice(0, 12);
+    localStorage.setItem(HISTORICO_KEY, JSON.stringify(novo));
+  } catch (_) { /* armazenamento indisponível */ }
+}
+
+function renderizarHistorico() {
+  const container = document.getElementById('historico-lista');
+  if (!container) return;
+  let historico = [];
+  try { historico = JSON.parse(localStorage.getItem(HISTORICO_KEY) || '[]'); } catch (_) {}
+  container.innerHTML = historico.length
+    ? historico.map((t) => `<button type="button" class="example-chip" data-texto="${escaparHtml(t)}">${escaparHtml(t)}</button>`).join('')
+    : '<span class="lexicon-hint">Ainda não há consultas guardadas.</span>';
+}
+
+containerHistorico = document.getElementById('historico-lista');
+if (containerHistorico) {
+  containerHistorico.addEventListener('click', (e) => {
+    const chip = e.target.closest('.example-chip');
+    if (!chip) return;
+    inputTexto.value = chip.dataset.texto;
+    executarTraducao();
+  });
+}
+let containerHistorico;
+
+// Entrada por voz (Web Speech API), quando suportada pelo navegador.
+const btnVoz = document.getElementById('btn-voz');
+if (btnVoz && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const reconhecimento = new Recognition();
+  reconhecimento.lang = direcaoAtual === 'kriolu-pt' ? 'pt-CV' : 'pt-PT';
+  reconhecimento.interimResults = false;
+  reconhecimento.onresult = (evento) => {
+    inputTexto.value = evento.results[0][0].transcript;
+    executarTraducao();
+  };
+  btnVoz.classList.remove('oculto');
+  btnVoz.addEventListener('click', () => {
+    reconhecimento.lang = direcaoAtual === 'kriolu-pt' ? 'pt-CV' : 'pt-PT';
+    reconhecimento.start();
+    mostrarToast('A ouvir... fala agora.');
+  });
+}
+
+// Modo escuro com preferência do sistema e botão de alternância.
+const btnTema = document.getElementById('btn-tema');
+function aplicarTema(tema) {
+  document.documentElement.dataset.tema = tema;
+  if (btnTema) btnTema.textContent = tema === 'escuro' ? '☀' : '☾';
+  try { localStorage.setItem('tradutor-kriolu-tema', tema); } catch (_) {}
+}
+try {
+  const salvo = localStorage.getItem('tradutor-kriolu-tema');
+  aplicarTema(salvo || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'));
+} catch (_) { aplicarTema('claro'); }
+if (btnTema) btnTema.addEventListener('click', () => {
+  aplicarTema(document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro');
+});
 
 inputTexto.addEventListener('input', () => {
   clearTimeout(debounceTimer);
@@ -391,3 +492,7 @@ document.getElementById('btn-abrir-regras').addEventListener('click', async () =
 document.getElementById('btn-fechar-modal-regras').addEventListener('click', () => {
   modalRegras.close();
 });
+
+
+carregarDaUrl();
+renderizarHistorico();

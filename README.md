@@ -37,7 +37,10 @@ npm run test:frases
 # 5. Correr testes de robustez e latência (M4)
 npm run test:falhas
 
-# 6. Arrancar o servidor web (http://localhost:3000)
+# 6. Correr os testes de composição Português -> Kriolu (M5)
+npm run test:pt-kriolu
+
+# 7. Arrancar o servidor web (http://localhost:3000)
 npm start
 ```
 
@@ -45,7 +48,7 @@ npm start
 O motor mantém uma abordagem **determinística e auditável**, sem LLMs externos:
 
 1. **Nível 1 — Expressão completa:** procura a frase exata no léxico (grafia oficial ou variantes informais registadas) antes de aplicar qualquer regra.
-2. **Nível 2 — Composição gramatical:** resolve cada token com classe gramatical e fonte, e o `CompositorFrases` constrói Português com sujeito, negação (`ka`), progressivo (`sta`), presente (`ta`), passado (`dja`/`ba`), posse (`nha`), preposições, concordância básica de número e pontuação.
+2. **Nível 2 — Composição gramatical:** resolve cada token com classe gramatical e fonte; o `CompositorFrases` constrói Português com sujeito, negação (`ka`), progressivo (`sta`), presente (`ta`), passado (`dja`/`ba`), posse (`nha`), preposições, concordância básica de número e pontuação; o `CompositorKriolu` constrói Kriolu a partir de Português com clíticos, partículas aspectuais, cópula `sta` e verbos em forma ALUPEC.
 3. **Nível 3 — Fallback:** sugere formas próximas através da Distância de Levenshtein (máx. 3 edições).
 
 A normalização ALUPEC é **idempotente**: formas já oficiais (`trabadju`, `dja`, `kre`, `kume`, `oji`, `kriolu`, ...) são protegidas e nunca reescritas pelas regras fonéticas. O léxico atual tem **225 entradas** cobrindo palavras funcionais, números, dias, família, comida, casa, escola, trabalho, viagens, saúde, serviços e expressões completas.
@@ -71,5 +74,17 @@ O projeto Vercel está ligado a este repositório. **Qualquer push na branch `ma
 
 `vercel.json` encaminha todos os pedidos para `src/server.js`, que exporta um handler `@vercel/node`. O Express continua a servir `public/` (HTML, CSS, JS e logótipo) e as rotas `/api/*`.
 
-Variáveis de ambiente: nenhuma é obrigatória. Opcionalmente, `DB_PATH` permite indicar outro caminho para a base SQLite (em local, por omissão, `database/kriolu_alupec.sqlite`).
+Variáveis de ambiente:
+- `DB_PATH` — opcional; permite indicar outro caminho para a base SQLite (em local, por omissão, `database/kriolu_alupec.sqlite`).
+- `GITHUB_SUGESTOES_TOKEN` e `GITHUB_SUGESTOES_REPO` — opcionais; quando definidos na Vercel, cada sugestão anónima é também registada como issue no repositório indicado (persistência para revisão lexicográfica). Nenhum dado pessoal é recolhido, em conformidade com a CNPD-CV.
+
+## 5. Melhorias de UX
+
+- Tradução em tempo real com *debounce* e cancelamento de pedidos antigos (`AbortController`).
+- Partilha de traduções pela URL (`?q=...&direcao=...`).
+- Histórico local de consultas (apenas neste navegador; sem dados pessoais).
+- Entrada por voz quando o navegador suporta Web Speech API.
+- Modo escuro com preferência do sistema e botão de alternância.
+
+A integração contínua (`.github/workflows/test.yml`) executa todas as baterias de testes em cada push ou pull request para a branch `main`.
 

@@ -9,7 +9,8 @@
     "dev": "node --watch src/server.js",
     "test": "node tests/poc_50_palavras.test.js",
     "test:falhas": "node tests/falhas_latencia.test.js",
-    "test:frases": "node tests/frases.test.js"
+    "test:frases": "node tests/frases.test.js",
+    "test:pt-kriolu": "node tests/compositor_kriolu.test.js"
   },
   "keywords": [
     "kriolu",

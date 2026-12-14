@@ -6,13 +6,15 @@
  * 3. Fallback por Distância de Levenshtein (MotorSugestao)
  */
 const CompositorFrases = require('./CompositorFrases');
+const CompositorKriolu = require('./CompositorKriolu');
 
 class MotorTraducao {
-  constructor({ normalizador, repositorio, motorSugestao, compositor }) {
+  constructor({ normalizador, repositorio, motorSugestao, compositor, compositorKriolu }) {
     this.normalizador = normalizador;
     this.repositorio = repositorio;
     this.motorSugestao = motorSugestao;
     this.compositor = compositor || new CompositorFrases();
+    this.compositorKriolu = compositorKriolu || new CompositorKriolu();
   }
 
   capitalizarFrase(texto) {
@@ -167,16 +169,48 @@ class MotorTraducao {
       };
     }
 
-    // Nível 2 & 3: Token a token
+    // Nível 2: composição gramatical determinística (pronome + aspeto + verbo + complemento)
     const tokensPt = frasePtLimpa.split(' ').filter(Boolean);
+    const composto = await this.compositorKriolu.compor(tokensPt, {
+      repositorio: this.repositorio,
+      original: textoBruto,
+    });
+
+    if (composto && composto.texto) {
+      // enriquecer tokens com sugestões Levenshtein para os desconhecidos
+      const tokens = [];
+      for (const t of composto.tokens) {
+        if (t.encontrado) {
+          tokens.push(t);
+        } else {
+          const termo = t.termoOrigem || '';
+          const sugestoes = this.motorSugestao.sugerirParecidas(termo, todasEntradas, 'portugues');
+          tokens.push({ ...t, sugestoes });
+        }
+      }
+
+      // também expor palavras não mapeadas pelo compositor como tokens desconhecidos
+      // (o compositor já as marca com [x?] no texto)
+      const saidaFinal = composto.texto;
+      return {
+        variante: 'Santiago (STG)',
+        direcao: 'pt-kriolu',
+        entradaOriginal: textoBruto,
+        grafiaAlupec: saidaFinal,
+        houveCorrecaoAlupec: false,
+        regrasAplicadas: [],
+        traducaoFinal: this.capitalizarFrase(saidaFinal),
+        tokens,
+      };
+    }
+
+    // Nível 3 (fallback): token a token
     const resultadosTokens = [];
     const palavrasKriolu = [];
     const artigosPt = new Set(['o', 'a', 'os', 'as']);
 
     for (const token of tokensPt) {
-      // O Kriolu não usa artigo definido obrigatório; evita "o kaza"/"a kaza".
-      if (artigosPt.has(token)) continue;
-
+      if (artigosPt.has(token.toLowerCase())) continue;
       const correspondencias = await this.repositorio.buscarPorPortugues(token);
       if (correspondencias.length > 0) {
         const item = correspondencias[0];
@@ -190,11 +224,7 @@ class MotorTraducao {
           sugestoes: [],
         });
       } else {
-        const sugestoes = this.motorSugestao.sugerirParecidas(
-          token,
-          todasEntradas,
-          'portugues'
-        );
+        const sugestoes = this.motorSugestao.sugerirParecidas(token, todasEntradas, 'portugues');
         palavrasKriolu.push(`[${token}?]`);
         resultadosTokens.push({
           termoOrigem: token,
@@ -208,7 +238,6 @@ class MotorTraducao {
     }
 
     const saidaFinal = palavrasKriolu.join(' ');
-
     return {
       variante: 'Santiago (STG)',
       direcao: 'pt-kriolu',

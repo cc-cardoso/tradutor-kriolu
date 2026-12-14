@@ -1,15 +1,26 @@
 /**
  * RepositorioDicionario
  * Encapsula todas as consultas SQLite ao léxico, grafias informais, regras ALUPEC e fontes.
+ * Usa cache em memória por variante para evitar leituras repetidas do léxico em cada pedido.
  */
 class RepositorioDicionario {
   constructor(db, varianteCodigo = 'STG') {
     this.db = db;
     this.varianteCodigo = varianteCodigo;
+    this._cacheEntradas = null;
+    this._cacheRegras = null;
+    this._cacheFontes = null;
+  }
+
+  invalidarCache() {
+    this._cacheEntradas = null;
+    this._cacheRegras = null;
+    this._cacheFontes = null;
   }
 
   async obterRegrasAtivas() {
-    return this.db.all(
+    if (this._cacheRegras) return this._cacheRegras;
+    this._cacheRegras = await this.db.all(
       `SELECT r.*
        FROM regras_alupec r
        INNER JOIN variantes v ON v.id = r.variante_id
@@ -17,10 +28,13 @@ class RepositorioDicionario {
        ORDER BY r.ordem_aplicacao ASC`,
       [this.varianteCodigo]
     );
+    return this._cacheRegras;
   }
 
   async obterFontes() {
-    return this.db.all(`SELECT * FROM fontes_referencia ORDER BY id ASC`);
+    if (this._cacheFontes) return this._cacheFontes;
+    this._cacheFontes = await this.db.all(`SELECT * FROM fontes_referencia ORDER BY id ASC`);
+    return this._cacheFontes;
   }
 
   async buscarPorKriolu(termo) {
@@ -80,7 +94,8 @@ class RepositorioDicionario {
   }
 
   async listarTodasEntradas() {
-    return this.db.all(
+    if (this._cacheEntradas) return this._cacheEntradas;
+    this._cacheEntradas = await this.db.all(
       `SELECT e.id, e.kriolu_alupec, e.grafias_informais, e.portugues,
               e.classe_gramatical, e.exemplo_uso,
               f.sigla AS fonte_sigla, f.titulo_curto AS fonte_titulo, f.referencia_completa AS fonte_completa
@@ -90,6 +105,7 @@ class RepositorioDicionario {
        WHERE v.codigo = ?`,
       [this.varianteCodigo]
     );
+    return this._cacheEntradas;
   }
 }
 

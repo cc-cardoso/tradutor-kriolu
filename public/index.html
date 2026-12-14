@@ -23,6 +23,7 @@
       </div>
 
       <nav class="topbar-actions" aria-label="Ações principais">
+        <button type="button" id="btn-tema" class="btn-outline" title="Alternar tema claro/escuro" aria-label="Alternar tema">☾</button>
         <button type="button" id="btn-abrir-regras" class="btn-outline">
           Base Legal &amp; Regras
         </button>
@@ -71,6 +72,15 @@
               placeholder="Skrebi ou kola testu li... (ex.: n sta ku tcheu fomi)"
               aria-label="Texto de origem"
             ></textarea>
+            <button
+              type="button"
+              id="btn-voz"
+              class="btn-clear oculto"
+              title="Ditar texto"
+              aria-label="Ditar texto"
+            >
+              🎙
+            </button>
             <button
               type="button"
               id="btn-limpar"
@@ -126,6 +136,15 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Histórico local de consultas (sem dados pessoais) -->
+    <section class="lexicon-strip" aria-label="Histórico de consultas">
+      <div class="lexicon-strip-header">
+        <h3>Histórico de Consultas</h3>
+        <span class="lexicon-hint">Guardado apenas neste navegador</span>
+      </div>
+      <div id="historico-lista" class="tokens-row"></div>
     </section>
 
     <!-- Gaveta Expansível: Auditoria Fonética & Base Teórica -->
