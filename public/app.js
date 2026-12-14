@@ -289,7 +289,7 @@ function renderizarHistorico() {
     : '<span class="lexicon-hint">Ainda não há consultas guardadas.</span>';
 }
 
-containerHistorico = document.getElementById('historico-lista');
+const containerHistorico = document.getElementById('historico-lista');
 if (containerHistorico) {
   containerHistorico.addEventListener('click', (e) => {
     const chip = e.target.closest('.example-chip');
@@ -298,7 +298,6 @@ if (containerHistorico) {
     executarTraducao();
   });
 }
-let containerHistorico;
 
 // Entrada por voz (Web Speech API), quando suportada pelo navegador.
 const btnVoz = document.getElementById('btn-voz');
