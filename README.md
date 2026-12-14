@@ -82,9 +82,9 @@ Variáveis de ambiente:
 
 - Tradução em tempo real com *debounce* e cancelamento de pedidos antigos (`AbortController`).
 - Partilha de traduções pela URL (`?q=...&direcao=...`).
-- Histórico local de consultas (apenas neste navegador; sem dados pessoais).
-- Entrada por voz quando o navegador suporta Web Speech API.
-- Modo escuro com preferência do sistema e botão de alternância.
+- Histórico local de consultas (apenas neste navegador; sem dados pessoais), atualizado imediatamente após cada tradução.
+- Tecla **Enter** submete a tradução e guarda a consulta; **Shift+Enter** insere nova linha.
+- Entrada por voz quando o navegador suporta Web Speech API (botão 🎙 no rodapé do painel de origem).
 
 A bateria completa pode ser validada localmente com os comandos acima; em cada push para `main`, a Vercel executa um deploy de produção com as verificações de build. Um workflow de GitHub Actions está previsto, mas requer um token com o scope `workflow` para ser versionado neste repositório.
 

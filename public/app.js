@@ -143,6 +143,7 @@ async function executarTraducao() {
   // Cancelar pedido anterior para evitar respostas desatualizadas sobrescreverem a mais recente.
   if (controladorBusca) controladorBusca.abort();
   controladorBusca = new AbortController();
+  let pedidoCancelado = false;
 
   const texto = inputTexto.value.trim();
   contadorCaracteres.textContent = `${inputTexto.value.length} / 500`;
@@ -234,12 +235,18 @@ async function executarTraducao() {
       painelDesconhecidas.classList.add('oculto');
     }
   } catch (err) {
-    if (err.name === 'AbortError') return;
+    if (err.name === 'AbortError') {
+      pedidoCancelado = true;
+      return;
+    }
     outputTraducao.textContent = 'Falha de ligação ao servidor local.';
     outputTraducao.classList.add('placeholder-state');
   } finally {
-    sincronizarUrl(texto);
-    guardarNoHistorico(texto);
+    // Pedidos cancelados não devem poluir a URL nem o histórico com texto antigo.
+    if (!pedidoCancelado) {
+      sincronizarUrl(texto);
+      guardarNoHistorico(texto);
+    }
   }
 }
 
@@ -276,6 +283,7 @@ function guardarNoHistorico(texto) {
     const atual = JSON.parse(localStorage.getItem(HISTORICO_KEY) || '[]');
     const novo = [texto, ...atual.filter((t) => t !== texto)].slice(0, 12);
     localStorage.setItem(HISTORICO_KEY, JSON.stringify(novo));
+    renderizarHistorico();
   } catch (_) { /* armazenamento indisponível */ }
 }
 
@@ -318,27 +326,22 @@ if (btnVoz && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in win
   });
 }
 
-// Modo escuro com preferência do sistema e botão de alternância.
-const btnTema = document.getElementById('btn-tema');
-function aplicarTema(tema) {
-  document.documentElement.dataset.tema = tema;
-  if (btnTema) btnTema.textContent = tema === 'escuro' ? '☀' : '☾';
-  try { localStorage.setItem('tradutor-kriolu-tema', tema); } catch (_) {}
-}
-try {
-  const salvo = localStorage.getItem('tradutor-kriolu-tema');
-  aplicarTema(salvo || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'));
-} catch (_) { aplicarTema('claro'); }
-if (btnTema) btnTema.addEventListener('click', () => {
-  aplicarTema(document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro');
-});
-
 inputTexto.addEventListener('input', () => {
   clearTimeout(debounceTimer);
   debounceTimer = setTimeout(executarTraducao, 200);
 });
 
-// Atalhos de teclado (Ctrl+Enter traduz imediatamente, Ctrl+Shift+S troca idiomas)
+// Enter submete a tradução de imediato e guarda a consulta no histórico.
+// Shift+Enter continua a inserir uma nova linha.
+inputTexto.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+    e.preventDefault();
+    clearTimeout(debounceTimer);
+    executarTraducao();
+  }
+});
+
+// Atalhos de teclado (Enter submete, Ctrl+Enter traduz, Ctrl+Shift+S troca idiomas)
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
     e.preventDefault();
