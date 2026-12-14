@@ -86,5 +86,5 @@ Variáveis de ambiente:
 - Entrada por voz quando o navegador suporta Web Speech API.
 - Modo escuro com preferência do sistema e botão de alternância.
 
-A integração contínua (`.github/workflows/test.yml`) executa todas as baterias de testes em cada push ou pull request para a branch `main`.
+A bateria completa pode ser validada localmente com os comandos acima; em cada push para `main`, a Vercel executa um deploy de produção com as verificações de build. Um workflow de GitHub Actions está previsto, mas requer um token com o scope `workflow` para ser versionado neste repositório.
 
