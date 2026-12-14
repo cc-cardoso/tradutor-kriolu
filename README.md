@@ -1,5 +1,10 @@
 # Tradutor Kriolu (ALUPEC) — Variante de Santiago
 
+[![Deploy](https://img.shields.io/badge/deploy-Vercel-000000?logo=vercel)](https://tradutor-kriolu-alupec.vercel.app) [![GitHub](https://img.shields.io/badge/github-cc--cardoso%2Ftradutor--kriolu-181717?logo=github)](https://github.com/cc-cardoso/tradutor-kriolu)
+
+**Aplicação em produção:** https://tradutor-kriolu-alupec.vercel.app  
+**Repositório:** https://github.com/cc-cardoso/tradutor-kriolu
+
 Plataforma web inspirada na ergonomia do **Google Tradutor**, dedicada exclusivamente à língua cabo-verdiana (**variante de Santiago / Badiu**) com normalização ortográfica oficial **ALUPEC** em tempo real e análise morfossintática transparente.
 
 Desenvolvido no âmbito da unidade curricular **Laboratório de Projeto Multimédia II** (3.º Ano, 2026/27 — FCT / Universidade de Cabo Verde), seguindo a metodologia *EM OBRA*.
