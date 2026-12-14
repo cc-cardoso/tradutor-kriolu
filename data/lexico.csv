@@ -1,0 +1,226 @@
+variante_codigo,fonte_sigla,kriolu_alupec,grafias_informais,portugues,classe_gramatical,exemplo_uso
+STG,VEIGA1995,N sta ku txeu fomi,"n sta ku tcheu fomi,m sta ku tcheu fomi",estou com muita fome,expressão,N sta ku txeu fomi oji.
+STG,VEIGA1995,nha kaza,"minha casa,nha casa",a minha casa,expressão,Nha kaza fika na Praia.
+STG,VEIGA1995,modi ki bu sta,"modi que bu sta,como estas",como estás,expressão,"Oi, modi ki bu sta?"
+STG,VEIGA1995,N sta dretu,"n sta dreto,m sta dretu",estou bem,expressão,"Obrigadu, N sta dretu."
+STG,VEIGA1995,bon dia,bom dia,bom dia,expressão,"Bon dia, tudu dretu?"
+STG,VEIGA1995,boa tardi,boa tarde,boa tarde,expressão,"Boa tardi, nha amigu."
+STG,VEIGA1995,boa noti,boa noite,boa noite,expressão,"Boa noti, durmi dretu."
+STG,LANG2012,txeu obrigadu,"tcheu obrigado,tcheu obrigadu",muito obrigado,expressão,Txeu obrigadu pa bu djuda.
+STG,VEIGA1995,ka ten prublema,"ca tem problema,ka tem prublema",não há problema,expressão,"Ka ten prublema, nu ta odja manhan."
+STG,LANG2012,te manhan,"ate manha,te manha",até amanhã,expressão,"Nu ta odja na skola, te manhan."
+STG,VEIGA1995,N,"n,m",eu,pronome clítico,N ka sabe undi el sta.
+STG,VEIGA1995,bu,bo,tu,pronome clítico,Bu nomi é modi?
+STG,VEIGA1995,el,"ele,ela",ele / ela,pronome pessoal,El ta trabadja na Praia.
+STG,VEIGA1995,nu,"no,nos",nós,pronome clítico,Nu bai skola sedu.
+STG,VEIGA1995,nhos,"nhôs,vocês",vocês / vós,pronome pessoal,Nhos sta konvidadu pa festa.
+STG,VEIGA1995,es,"eles,elas",eles / elas,pronome pessoal,Es dja txiga di viadji.
+STG,VEIGA1995,nha,"minha,meu",meu / minha,determinante possessivo,Nha pai sta na trabadju.
+STG,VEIGA1995,kel,"aquele,aquela",aquele / aquela / o,determinante demonstrativo,Kel livru li é di studu.
+STG,VEIGA1995,ta,tá,partícula de presente / habitual,partícula aspectual,Nu ta papia Kriolu tudu dia.
+STG,VEIGA1995,sta,"stá,esta,estou",estar (estado / progressivo),partícula aspectual,Katxupa sta txeu sabi.
+STG,VEIGA1995,ba,bá,partícula de anterioridade (passado),partícula aspectual,N konxeba kel lugar la.
+STG,VEIGA1995,dja,"ja,já",já,advérbio / marcador,Dja N txiga kaza.
+STG,VEIGA1995,ka,"ca,não,nao",não,advérbio de negação,N ka ten medu.
+STG,LANG2012,papia,"papiar,falar",falar,verbo,Nu ta papia Kriolu ku orgulhu.
+STG,LANG2012,odja,"olhar,oja",ver / olhar,verbo,Odja kel mar bunitu li.
+STG,LANG2012,kume,"comer,cumê",comer,verbo,Nu bai kume katxupa.
+STG,LANG2012,bebe,"beber,bebê",beber,verbo,Bebe agu fresku.
+STG,LANG2012,txiga,"chegar,tchiga",chegar,verbo,Avion dja txiga na aeroportu.
+STG,LANG2012,bai,"ir,vai",ir,verbo,N bai merkadu sedu.
+STG,LANG2012,ben,"vem,vir",vir,verbo,Ben li faxi!
+STG,LANG2012,djuda,"ajudar,ajuda",ajudar,verbo,Bu pode djuda-m na trabadju?
+STG,LANG2012,trabadja,"trabalhar,trabaja",trabalhar,verbo,El ta trabadja na universidadi.
+STG,LANG2012,studa,"estudar,estuda",estudar,verbo,Nu sta ta studa pa izami.
+STG,LANG2012,skrebi,"escrever,escreve",escrever,verbo,Skrebi na grafia ALUPEC.
+STG,LANG2012,le,"ler,lê",ler,verbo,Gosi nu ta le un testu.
+STG,LANG2012,sabi,"saber,sabe",saber / bom,verbo / adjetivo,N ka sabi si el ta ben.
+STG,LANG2012,kre,"querer,quer,kê",querer,verbo,N kre prende más sobri língua.
+STG,LANG2012,ten,"tem,ter",ter,verbo,Kabu Verdi ten txeu morabeza.
+STG,LANG2012,fazi,"fazer,faze",fazer,verbo,Kuzê ki bu sta ta fazi?
+STG,LANG2012,durmi,"dormir,durme",dormir,verbo,Mininu dja bai durmi.
+STG,LANG2012,kanta,cantar,cantar,verbo,Es ta kanta morna ku koladera.
+STG,LANG2012,dansa,dançar,dançar,verbo,Nu bai dansa funaná.
+STG,LANG2012,kaza,"casa,kasa",casa,substantivo,Nha kaza fika na Praia.
+STG,LANG2012,morabeza,morabesa,hospitalidade / simpatia,substantivo,Morabeza é marka di Kabu Verdi.
+STG,LANG2012,mudjer,"mulher,mujer",mulher,substantivo,Kel mudjer é prufesora.
+STG,LANG2012,omi,"homem,home",homem,substantivo,Kel omi ta trabadja na mar.
+STG,LANG2012,mininu,"menino,minino",menino / criança,substantivo,Mininu sta ta brinka na rúa.
+STG,LANG2012,djenti,"genti,gente",gente / pessoas,substantivo,Ten txeu djenti na prasa.
+STG,LANG2012,skola,"escola,iscola",escola,substantivo,Studanti bai pa skola.
+STG,LANG2012,trabadju,"trabalho,trabaju",trabalho,substantivo,Trabadju di oji dja kaba.
+STG,LANG2012,kumida,"comida,cumida",comida,substantivo,Kumida sta prontu na meza.
+STG,LANG2012,agu,"água,agua",água,substantivo,Agu di txuba é inportanti.
+STG,LANG2012,sol,sol,sol,substantivo,Sol sta kenti oji.
+STG,LANG2012,txuba,"chuva,tchuba",chuva,substantivo,Txuba kai na Setembru.
+STG,LANG2012,fomi,"fome,fome",fome,substantivo,N sta ku fomi.
+STG,LANG2012,sedi,sede,sede,substantivo,Bebe agu pa mata sedi.
+STG,LANG2012,amigu,"amigo,amigo",amigo,substantivo,El é nha midjor amigu.
+STG,LANG2012,família,familia,família,substantivo,Família sta reunidu na kaza.
+STG,LANG2012,pai,pai,pai,substantivo,Nha pai ta mora na Santiago.
+STG,LANG2012,mai,"mãe,mae",mãe,substantivo,Nha mai fazi katxupa.
+STG,LANG2012,fidju,"filho,fiju",filho,substantivo,El ten dos fidju.
+STG,LANG2012,livru,"livro,livro",livro,substantivo,Kel livru li ta splika ALUPEC.
+STG,LANG2012,língua,lingua,língua,substantivo,Língua kabuverdianu ten rikéza.
+STG,LANG2012,tera,terra,terra / país,substantivo,Nha tera é Kabu Verdi.
+STG,LANG2012,mar,mar,mar,substantivo,Mar di Tarrafal é kalmu.
+STG,LANG2012,bentu,"vento,bento",vento,substantivo,Oji sta ta sopra txeu bentu.
+STG,LANG2012,kafé,"cafe,kafe",café,substantivo,Kafé di Fogu ten bon aroma.
+STG,LANG2012,pó,po,pau / árvore / madeira,substantivo,Kel pó di mangera da txeu sonbra.
+STG,LANG2012,avó,avo,avó,substantivo,Nha avó ta konta stória.
+STG,LANG2012,sidadi,"cidade,cidad",cidade,substantivo,Sidadi di Praia sta ta krese.
+STG,LANG2012,korason,"coração,coracao",coração,substantivo,Kabu Verdi sta na nha korason.
+STG,LANG2012,sabura,sabura,alegria / prazer / bem-estar,substantivo,Oji nu sta ku txeu sabura.
+STG,LANG2012,sodadi,"saudade,sodade",saudade,substantivo,N ten txeu sodadi di nha tera.
+STG,QUINT1999,txeu,"tcheu,cheu,muito",muito / muitos,advérbio / quantificador,Oji ten txeu sol.
+STG,QUINT1999,poku,"pouco,poco",pouco,advérbio / quantificador,Da-m sô un poku di agu.
+STG,QUINT1999,dretu,"direito,dreto",bem / correto / direito,advérbio / adjetivo,Tudu sta ta kore dretu.
+STG,QUINT1999,bunitu,"bonito,bunito",bonito,adjetivo,Kel lugar li é txeu bunitu.
+STG,QUINT1999,grandi,grande,grande,adjetivo,Santiago é ilha más grandi.
+STG,QUINT1999,pikenu,"pequeno,pikeno",pequeno,adjetivo,Un livru pikenu mas útil.
+STG,QUINT1999,kenti,"quente,kente",quente,adjetivo,Kafé sta kenti.
+STG,QUINT1999,fresku,"fresco,fresko",fresco / frio,adjetivo,Agu fresku di poti.
+STG,QUINT1999,oji,"hoje,oje",hoje,advérbio,Oji nu ten aula di LPM II.
+STG,QUINT1999,manhan,"amanhã,manha",amanhã,advérbio,Manhan nu ta aprezenta prujetu.
+STG,QUINT1999,gosi,"agora,goci",agora,advérbio,Gosi sistema sta ta funsiona.
+STG,QUINT1999,ku,"com,cu",com,preposição,N sta ku nha kolegas.
+STG,QUINT1999,na,"em,no,na",em / no / na,preposição,Nu sta na universidadi.
+STG,QUINT1999,pa,"para,pra",para,preposição,Kriadu pa studantis.
+STG,QUINT1999,un,"um,uma,uns,umas",um / uma / uns / umas,determinante indefinido,N kre un kafe.
+STG,QUINT1999,di,"de,do,da,dos,das",de / do / da / dos / das,preposição,N ben di Praia.
+STG,VEIGA1995,ki,"que,q",que,conjunção / pronome relativo,N sabi ki bu ta ben.
+STG,QUINT1999,ma,mas,mas,conjunção,"N kre bai, ma N ka ten tempu."
+STG,QUINT1999,i,e,e,conjunção,Nha pai i nha mai ta mora na Praia.
+STG,QUINT1999,sim,sim,sim,advérbio,"Sim, N sta dretu."
+STG,QUINT1999,la,"lá,la",lá,advérbio,El sta la.
+STG,QUINT1999,li,"aqui,li",aqui,advérbio,"Ben li, pur favor."
+STG,QUINT1999,tanbé,"também,tambem",também,advérbio,N tanbé ta studa.
+STG,QUINT1999,sô,"só,so",só,advérbio,N ten sô un livru.
+STG,QUINT1999,más,mais,mais,advérbio,N kre más agu.
+STG,QUINT1999,inda,ainda,ainda,advérbio,El inda sta ta trabadja.
+STG,QUINT1999,onti,ontem,ontem,advérbio,Onti nu bai praia.
+STG,QUINT1999,dipos,depois,depois,advérbio,Dipos nu ta papia.
+STG,VEIGA1995,pamodi,"porque,por que",porque,conjunção,N ka bai pamodi N sta doenti.
+STG,VEIGA1995,kuzê,"o que,o quê",o que,pronome interrogativo,Kuzê ki bu sta ta fazi?
+STG,VEIGA1995,ken,quem,quem,pronome interrogativo,Ken ki é el?
+STG,QUINT1999,undi,onde,onde,advérbio interrogativo,Undi ki bu mora?
+STG,QUINT1999,kuandu,quando,quando,advérbio interrogativo,Kuandu ki bu ta ben?
+STG,QUINT1999,kantu,quanto,quanto,pronome interrogativo,Kantu ki é?
+STG,QUINT1999,dos,"dois,duas",dois / duas,numeral,N ten dos fidju.
+STG,QUINT1999,tres,"três,tres",três,numeral,Nu ten tres livru.
+STG,QUINT1999,kuatru,quatro,quatro,numeral,Ten kuatru persona na kaza.
+STG,QUINT1999,sinku,cinco,cinco,numeral,N ta kanta sinku kanson.
+STG,QUINT1999,seis,seis,seis,numeral,El ten seis anu.
+STG,QUINT1999,seti,sete,sete,numeral,Simana ten seti dia.
+STG,QUINT1999,oitu,oito,oito,numeral,Nu ta trabadja oitu ora.
+STG,QUINT1999,novi,nove,nove,numeral,N ta bai novi ora.
+STG,QUINT1999,dés,dez,dez,numeral,N ten dés livru.
+STG,QUINT1999,binti,vinte,vinte,numeral,El ten binti anu.
+STG,LANG2012,segunda,"segunda-feira,segunda",segunda-feira,substantivo,Segunda nu ta bai skola.
+STG,LANG2012,tersa,"terça-feira,terca",terça-feira,substantivo,Tersa nu ten reunion.
+STG,LANG2012,kwarta,"quarta-feira,quarta",quarta-feira,substantivo,Kwarta nu ta studa.
+STG,LANG2012,kinta,"quinta-feira,quinta",quinta-feira,substantivo,Kinta nu ta bai merkadu.
+STG,LANG2012,sexta,"sexta-feira,sexta",sexta-feira,substantivo,Sexta nu ta sai sedu.
+STG,LANG2012,sábadu,"sábado,sabado",sábado,substantivo,Sábadu nu ta bai praia.
+STG,LANG2012,dumingu,domingo,domingo,substantivo,Dumingu é dia di família.
+STG,LANG2012,pon,"pão,pao",pão,substantivo,N ta kume pon ku keiju.
+STG,LANG2012,leti,leite,leite,substantivo,Bebe leti kenti.
+STG,LANG2012,keiju,queijo,queijo,substantivo,N gosta di keiju.
+STG,LANG2012,arós,"arroz,aros",arroz,substantivo,Nu ta kume arós ku pexi.
+STG,LANG2012,pexi,peixe,peixe,substantivo,Pexi di mar é fresku.
+STG,LANG2012,karni,carne,carne,substantivo,N ka ta kume karni.
+STG,LANG2012,galinha,galinha,galinha,substantivo,Galinha sta na kintal.
+STG,LANG2012,ovu,ovo,ovo,substantivo,N ta kume un ovu.
+STG,LANG2012,banana,banana,banana,substantivo,Banana é fruta sabi.
+STG,LANG2012,sukar,"açúcar,acucar",açúcar,substantivo,N kre sukar na kafé.
+STG,LANG2012,sal,sal,sal,substantivo,Pon ten sal.
+STG,LANG2012,meza,mesa,mesa,substantivo,Livru sta na meza.
+STG,LANG2012,merkadu,mercado,mercado,substantivo,Nu ta bai merkadu.
+STG,LANG2012,loja,loja,loja,substantivo,Loja sta fechadu.
+STG,LANG2012,banku,banco,banco,substantivo,N ta bai banku.
+STG,LANG2012,ospital,hospital,hospital,substantivo,El sta na ospital.
+STG,LANG2012,farmasia,"farmácia,farmacia",farmácia,substantivo,N ta bai farmasia.
+STG,LANG2012,universidadi,universidade,universidade,substantivo,Nu ta studa na universidadi.
+STG,LANG2012,biblioteka,biblioteca,biblioteca,substantivo,Livru sta na biblioteka.
+STG,LANG2012,karu,carro,carro,substantivo,Nha karu é novu.
+STG,LANG2012,avion,"avião,aviao",avião,substantivo,Avion ta txiga sedu.
+STG,LANG2012,kaminhu,caminho,caminho,substantivo,Kaminhu pa praia é longi.
+STG,LANG2012,praia,praia,praia,substantivo,Nu ta bai praia.
+STG,LANG2012,dinheru,dinheiro,dinheiro,substantivo,N ka ten dinheru.
+STG,LANG2012,kabesa,"cabeça,cabeca",cabeça,substantivo,Nha kabesa ta doi.
+STG,LANG2012,olhu,olho,olho,substantivo,El ten olhu bonitu.
+STG,LANG2012,boka,boca,boca,substantivo,Boka sta seku.
+STG,LANG2012,denti,dente,dente,substantivo,Nha denti ta doi.
+STG,LANG2012,mam,"mão,mao",mão,substantivo,Lava bu mam.
+STG,LANG2012,pé,"pé,pe",pé,substantivo,Nha pé sta kansadu.
+STG,LANG2012,barriga,barriga,barriga,substantivo,Nha barriga sta txeu.
+STG,LANG2012,dor,dor,dor,substantivo,N ten dor na kabesa.
+STG,QUINT1999,doenti,doente,doente,adjetivo,El sta doenti.
+STG,LANG2012,mediku,"médico,medico",médico,substantivo,N ta bai mediku.
+STG,LANG2012,fidja,filha,filha,substantivo,El ten un fidja.
+STG,LANG2012,irmon,"irmão,irmao",irmão,substantivo,Nha irmon mora na Praia.
+STG,LANG2012,irmã,"irmã,irma",irmã,substantivo,Nha irmã ta studa.
+STG,LANG2012,avô,"avô,avo",avô,substantivo,Nha avô ta konta stória.
+STG,LANG2012,tiu,tio,tio,substantivo,Nha tiu sta li.
+STG,LANG2012,tia,tia,tia,substantivo,Nha tia ta fazi katxupa.
+STG,LANG2012,primu,primo,primo,substantivo,Nha primu ta trabadja na banku.
+STG,LANG2012,prima,prima,prima,substantivo,Nha prima ta kanta.
+STG,LANG2012,amiga,amiga,amiga,substantivo,El é nha amiga.
+STG,LANG2012,minina,menina,menina,substantivo,Minina sta ta brinka.
+STG,QUINT1999,friu,frio,frio,adjetivo,Agu sta friu.
+STG,QUINT1999,novu,novo,novo,adjetivo,Nha karu é novu.
+STG,QUINT1999,bedju,velho,velho,adjetivo,Kel kaza é bedju.
+STG,QUINT1999,bon,bom,bom,adjetivo,El é un bon amigu.
+STG,QUINT1999,mau,mau,mau,adjetivo,Tempu sta mau.
+STG,QUINT1999,feiu,feio,feio,adjetivo,Kel kaza é feiu.
+STG,QUINT1999,longi,longe,longe,adjetivo / advérbio,Skola sta longi.
+STG,QUINT1999,altu,alto,alto,adjetivo,El é altu.
+STG,QUINT1999,forti,forte,forte,adjetivo,Bentu sta forti.
+STG,QUINT1999,felis,feliz,feliz,adjetivo,N sta felis.
+STG,QUINT1999,tristi,triste,triste,adjetivo,El sta tristi.
+STG,QUINT1999,kansadu,cansado,cansado,adjetivo,N sta kansadu.
+STG,LANG2012,obi,"ouvir,escuta,escute",ouvir,verbo,N ta obi músika.
+STG,LANG2012,sai,sair,sair,verbo,Nu ta sai sedu.
+STG,LANG2012,entra,entrar,entrar,verbo,Entra na kaza.
+STG,LANG2012,fika,ficar,ficar,verbo,N ta fika na kaza.
+STG,LANG2012,mora,morar,morar,verbo,N mora na Praia.
+STG,LANG2012,brinka,brincar,brincar,verbo,Mininu ta brinka na rua.
+STG,LANG2012,kore,correr,correr,verbo,El ta kore na praia.
+STG,LANG2012,pidi,pedir,pedir,verbo,N ta pidi un kafe.
+STG,LANG2012,da,dar,dar,verbo,Da-m un livru.
+STG,LANG2012,toma,tomar,tomar,verbo,N ta toma kafé.
+STG,LANG2012,podi,poder,poder,verbo,Bu podi djuda-m?
+STG,LANG2012,gosta,gostar,gostar,verbo,N gosta di katxupa.
+STG,LANG2012,kumpra,comprar,comprar,verbo,Nu ta kumpra pexi.
+STG,LANG2012,paga,pagar,pagar,verbo,N ta paga konta.
+STG,LANG2012,abri,abrir,abrir,verbo,"Abri porta, pur favor."
+STG,LANG2012,fecha,fechar,fechar,verbo,Fecha janela.
+STG,LANG2012,presiza,precisar,precisar,verbo,N presiza djuda.
+STG,LANG2012,komesa,"começar,comecar",começar,verbo,Nu ta komesa gosi.
+STG,LANG2012,kaba,acabar,acabar,verbo,Trabadju dja kaba.
+STG,LANG2012,spera,esperar,esperar,verbo,Spera un minutu.
+STG,LANG2012,kriolu,crioulo,crioulo / língua cabo-verdiana,substantivo / adjetivo,Nu ta papia kriolu.
+STG,LANG2012,katxupa,cachupa,cachupa,substantivo,Nha mai ta fazi katxupa.
+STG,VEIGA1995,N sta ku fomi,"n sta ku fomi,m sta ku fomi",estou com fome,expressão,N sta ku fomi oji.
+STG,VEIGA1995,N ta bai skola,n ta bai skola,vou à escola,expressão,N ta bai skola sedu.
+STG,VEIGA1995,N ka ta bai trabadju,n ka ta bai trabadju,não vou ao trabalho,expressão,N ka ta bai trabadju oji.
+STG,VEIGA1995,Bu sta dretu,"bu sta dretu,bo sta dretu",estás bem,expressão,"Oi, bu sta dretu?"
+STG,VEIGA1995,Nu ta papia kriolu,nu ta papia kriolu,nós falamos crioulo,expressão,Nu ta papia kriolu na kaza.
+STG,LANG2012,Es dja txiga kaza,es dja txiga kaza,eles já chegaram a casa,expressão,Es dja txiga kaza.
+STG,LANG2012,Nha mai ta fazi katxupa,nha mai ta fazi katxupa,a minha mãe faz cachupa,expressão,Nha mai ta fazi katxupa dumingu.
+STG,LANG2012,N kre kume un poku di agu,n kre kume un poku di agu,quero comer um pouco de água,expressão,N kre kume un poku di agu.
+STG,VEIGA1995,N ten fomi,n ten fomi,tenho fome,expressão,N ten fomi gosi.
+STG,VEIGA1995,N ten sedi,n ten sedi,tenho sede,expressão,N ten sedi.
+STG,VEIGA1995,N sta kansadu,"n sta kansadu,m sta kansadu",estou cansado,expressão,N sta kansadu di trabadja.
+STG,VEIGA1995,N mora na Praia,n mora na praia,moro na Praia,expressão,N mora na Praia.
+STG,VEIGA1995,N gosta di katxupa,n gosta di katxupa,gosto de cachupa,expressão,N gosta di katxupa.
+STG,LANG2012,tempu,tempo,tempo,substantivo,N ka ten tempu oji.
+STG,LANG2012,músika,"música,musica,muzika",música,substantivo,El ta obi músika.
+STG,LANG2012,konta,"conta,fatura",conta / fatura,substantivo,N ta paga konta.
+STG,LANG2012,rua,rua,rua,substantivo,Mininu ta brinka na rua.
+STG,LANG2012,porta,porta,porta,substantivo,"Abri porta, pur favor."
+STG,LANG2012,janela,janela,janela,substantivo,Fecha janela.
+STG,LANG2012,kama,cama,cama,substantivo,Mininu sta na kama.
+STG,LANG2012,kadera,cadeira,cadeira,substantivo,Senta na kadera.
+STG,LANG2012,kozinha,cozinha,cozinha,substantivo,Nha mai sta na kozinha.
+STG,LANG2012,banhu,banho,banho,substantivo,N ta toma banhu sedu.

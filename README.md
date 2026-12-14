@@ -40,7 +40,10 @@ npm run test:falhas
 # 6. Correr os testes de composição Português -> Kriolu (M5)
 npm run test:pt-kriolu
 
-# 7. Arrancar o servidor web (http://localhost:3000)
+# 7. Correr os testes de ingestão automática do léxico
+npm run test:import
+
+# 8. Arrancar o servidor web (http://localhost:3000)
 npm start
 ```
 
@@ -87,4 +90,31 @@ Variáveis de ambiente:
 - Entrada por voz quando o navegador suporta Web Speech API (botão 🎙 no rodapé do painel de origem).
 
 A bateria completa pode ser validada localmente com os comandos acima; em cada push para `main`, a Vercel executa um deploy de produção com as verificações de build. Um workflow de GitHub Actions está previsto, mas requer um token com o scope `workflow` para ser versionado neste repositório.
+
+## 6. Alimentação automática do léxico
+
+`data/lexico.csv` é a **fonte canónica** das 225 entradas (uma linha por palavra/expressão), com as colunas `variante_codigo,fonte_sigla,kriolu_alupec,grafias_informais,portugues,classe_gramatical,exemplo_uso`.
+
+```bash
+# 1. Editar data/lexico.csv (nova palavra, nova grafia informal, nova fonte)
+# 2. Validar e gerar a migração
+npm run db:import
+
+# 3. Recriar a base com a migração e correr todas as baterias
+npm run db:init
+npm run test:import
+
+# 4. Publicar — o push em main gera deploy automático na Vercel
+git add data/lexico.csv database/migrations
+git commit -m "Adicionar entradas ao léxico"
+git push
+```
+
+O `ImportadorLexico` (`src/models/ImportadorLexico.js`) valida cabeçalho, campos obrigatórios, variante, fonte bibliográfica, duplicados e colisões de grafias informais; quando deteta alterações, cria um ficheiro `database/migrations/NNNN_importar_lexico.sql` idempotente. `database/init.js` aplica essas migrações por ordem alfabética após `schema.sql` e `seed.sql`, tanto em local como no *cold start* da Vercel.
+
+Regras importantes:
+- **Novas formas oficiais** — acrescentar uma linha ao CSV com uma fonte de `fontes_referencia`.
+- **Novos formatos/grafias informais** — preencher `grafias_informais` com valores separados por vírgula na entrada existente (ex.: `tcheu,txeu`); não criar uma entrada duplicada.
+- **Novas regras fonéticas ALUPEC** — acrescentar uma linha a `regras_alupec` em `database/seed.sql` com `padrao_informal`, `substituicao_alupec`, `fundamento_teorico` e `ordem_aplicacao`; o `NormalizadorALUPEC` lê-as da base, sem alteração de código.
+- A decisão linguística é sempre humana: o importador apenas automatiza o encaminhamento e a validação, nunca substitui o motor determinístico por IA opaca.
 

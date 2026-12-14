@@ -10,12 +10,14 @@ class RepositorioDicionario {
     this._cacheEntradas = null;
     this._cacheRegras = null;
     this._cacheFontes = null;
+    this._cacheVariantes = null;
   }
 
   invalidarCache() {
     this._cacheEntradas = null;
     this._cacheRegras = null;
     this._cacheFontes = null;
+    this._cacheVariantes = null;
   }
 
   async obterRegrasAtivas() {
@@ -35,6 +37,14 @@ class RepositorioDicionario {
     if (this._cacheFontes) return this._cacheFontes;
     this._cacheFontes = await this.db.all(`SELECT * FROM fontes_referencia ORDER BY id ASC`);
     return this._cacheFontes;
+  }
+
+  async listarVariantes() {
+    if (this._cacheVariantes) return this._cacheVariantes;
+    this._cacheVariantes = await this.db.all(
+      `SELECT id, codigo, nome, ativa FROM variantes ORDER BY id ASC`
+    );
+    return this._cacheVariantes;
   }
 
   async buscarPorKriolu(termo) {
