@@ -12,7 +12,8 @@
     "test:falhas": "node tests/falhas_latencia.test.js",
     "test:frases": "node tests/frases.test.js",
     "test:pt-kriolu": "node tests/compositor_kriolu.test.js",
-    "test:import": "node tests/importador_lexico.test.js"
+    "test:import": "node tests/importador_lexico.test.js",
+    "test:evidencias": "node tests/ct01_evidencias.js"
   },
   "keywords": [
     "kriolu",

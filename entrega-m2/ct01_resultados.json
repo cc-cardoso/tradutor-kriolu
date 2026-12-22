@@ -1,0 +1,598 @@
+{
+  "marco": "M2 — Entrega 31/12/2026",
+  "casoTeste": "CT-01 — Normalização informal → ALUPEC oficial (Santiago)",
+  "executadoEm": "2026-12-22T20:02:26.318Z",
+  "comando": "npm run db:init && npm run test:evidencias",
+  "origemBateria": "tests/poc_50_palavras.test.js (50 casos, sem alteração)",
+  "motor": "NormalizadorALUPEC alimentado por RepositorioDicionario (SQLite)",
+  "regrasCarregadas": 10,
+  "formasOficiaisCarregadas": 225,
+  "fontesCarregadas": 5,
+  "totalCasos": 50,
+  "acertos": 50,
+  "erros": 0,
+  "taxaAcerto": "100%",
+  "meta": ">= 85%",
+  "metaAtingida": true,
+  "idempotentes": 50,
+  "persistencia": {
+    "caminho": "/home/cesar/Desktop/dhcp/tradutor-kriolu-alupec/database/kriolu_alupec.sqlite",
+    "tabelas": [
+      "entradas_dicionario",
+      "fontes_referencia",
+      "regras_alupec",
+      "sugestoes_colaboradores",
+      "variantes"
+    ],
+    "contagens": {
+      "entradas_dicionario": 225,
+      "fontes_referencia": 5,
+      "regras_alupec": 10,
+      "sugestoes_colaboradores": 0,
+      "variantes": 1
+    },
+    "consultaExemplo": {
+      "entrada": "tcheu",
+      "formaAlupec": "txeu",
+      "portugues": "muito / muitos",
+      "fonte": "Quint (1999)",
+      "fonteCompleta": "QUINT, Nicolas (1999). Dicionário Caboverdiano-Português (Variante de Santiago). Lisboa: Verbalis."
+    },
+    "entradasAposReabrir": 225,
+    "persistenciaConfirmada": true
+  },
+  "regras": [
+    {
+      "id": 421,
+      "variante_id": 1,
+      "padrao_informal": "t?ch",
+      "substituicao_alupec": "tx",
+      "regra_fonetica": "Dígrafo <tx> (africada palatal surda)",
+      "fundamento_teorico": "Decreto-Lei n.º 67/98, Art. 3.º",
+      "ordem_aplicacao": 1,
+      "descricao": "Substitui \"ch\" e \"tch\" por \"tx\" (ex.: tcheu -> txeu, tchuba -> txuba)."
+    },
+    {
+      "id": 422,
+      "variante_id": 1,
+      "padrao_informal": "qu([ei])",
+      "substituicao_alupec": "k$1",
+      "regra_fonetica": "Grafema <k> antes de e/i",
+      "fundamento_teorico": "Decreto-Lei n.º 67/98 (princípio fonológico)",
+      "ordem_aplicacao": 2,
+      "descricao": "Substitui \"que/qui\" por \"ke/ki\" (ex.: quem -> ken)."
+    },
+    {
+      "id": 423,
+      "variante_id": 1,
+      "padrao_informal": "c([aou])",
+      "substituicao_alupec": "k$1",
+      "regra_fonetica": "Grafema <k> antes de a/o/u",
+      "fundamento_teorico": "Decreto-Lei n.º 67/98 (eliminação de ambiguidade do <c>)",
+      "ordem_aplicacao": 3,
+      "descricao": "Substitui \"ca/co/cu\" por \"ka/ko/ku\" (ex.: casa -> kaza)."
+    },
+    {
+      "id": 424,
+      "variante_id": 1,
+      "padrao_informal": "c([ei])",
+      "substituicao_alupec": "s$1",
+      "regra_fonetica": "Grafema <s> antes de e/i",
+      "fundamento_teorico": "Decreto-Lei n.º 67/98",
+      "ordem_aplicacao": 4,
+      "descricao": "Substitui \"ce/ci\" etimológico por \"se/si\" (ex.: cidade -> sidadi)."
+    },
+    {
+      "id": 425,
+      "variante_id": 1,
+      "padrao_informal": "ç",
+      "substituicao_alupec": "s",
+      "regra_fonetica": "Substituição da cedilha <ç> por <s>",
+      "fundamento_teorico": "Decreto-Lei n.º 67/98",
+      "ordem_aplicacao": 5,
+      "descricao": "Elimina o grafema \"ç\", substituindo-o por \"s\" (ex.: korason)."
+    },
+    {
+      "id": 426,
+      "variante_id": 1,
+      "padrao_informal": "g([ei])",
+      "substituicao_alupec": "dj$1",
+      "regra_fonetica": "Dígrafo <dj> antes de e/i",
+      "fundamento_teorico": "Veiga (1995); Decreto-Lei n.º 67/98",
+      "ordem_aplicacao": 6,
+      "descricao": "Adapta \"ge/gi\" aportuguesado para \"dje/dji\" (ex.: genti -> djenti)."
+    },
+    {
+      "id": 427,
+      "variante_id": 1,
+      "padrao_informal": "(?<!d)j",
+      "substituicao_alupec": "dj",
+      "regra_fonetica": "Dígrafo <dj> (africada palatal sonora)",
+      "fundamento_teorico": "Lopes da Silva (1957); DL 67/98",
+      "ordem_aplicacao": 7,
+      "descricao": "Converte \"j\" etimológico em \"dj\" na variante de Santiago, sem duplicar formas já escritas com <dj> (ex.: ajuda -> djuda)."
+    },
+    {
+      "id": 428,
+      "variante_id": 1,
+      "padrao_informal": "lh",
+      "substituicao_alupec": "dj",
+      "regra_fonetica": "Evolução palatal <lh> -> <dj>",
+      "fundamento_teorico": "Lopes da Silva (1957); Quint (1999)",
+      "ordem_aplicacao": 8,
+      "descricao": "Adapta grafias aportuguesadas com \"lh\" para \"dj\" (ex.: trabalho -> trabadju)."
+    },
+    {
+      "id": 429,
+      "variante_id": 1,
+      "padrao_informal": "([aeiouáéíóú])s([aeiouáéíóú])",
+      "substituicao_alupec": "$1z$2",
+      "regra_fonetica": "Grafema <z> intervocálico",
+      "fundamento_teorico": "Decreto-Lei n.º 67/98",
+      "ordem_aplicacao": 9,
+      "descricao": "Substitui \"s\" intervocálico com som /z/ por \"z\" (ex.: kasa -> kaza)."
+    },
+    {
+      "id": 430,
+      "variante_id": 1,
+      "padrao_informal": "ou",
+      "substituicao_alupec": "o",
+      "regra_fonetica": "Monotongação <ou> -> <o>",
+      "fundamento_teorico": "Lopes da Silva (1957); Veiga (1995)",
+      "ordem_aplicacao": 10,
+      "descricao": "Reduz o ditongo \"ou\" para vogal simples \"o\" (ex.: pouco -> poku)."
+    }
+  ],
+  "resultados": [
+    {
+      "numero": 1,
+      "entrada": "tcheu",
+      "esperado": "txeu",
+      "obtido": "txeu",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 2,
+      "entrada": "cheu",
+      "esperado": "txeu",
+      "obtido": "txeu",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 3,
+      "entrada": "tchuba",
+      "esperado": "txuba",
+      "obtido": "txuba",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 4,
+      "entrada": "chuva",
+      "esperado": "txuba",
+      "obtido": "txuba",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 5,
+      "entrada": "tchiga",
+      "esperado": "txiga",
+      "obtido": "txiga",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Dígrafo <tx> (africada palatal surda) [Decreto-Lei n.º 67/98, Art. 3.º]"
+    },
+    {
+      "numero": 6,
+      "entrada": "chegar",
+      "esperado": "txiga",
+      "obtido": "txiga",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 7,
+      "entrada": "kachupa",
+      "esperado": "katxupa",
+      "obtido": "katxupa",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 8,
+      "entrada": "cachupa",
+      "esperado": "katxupa",
+      "obtido": "katxupa",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 9,
+      "entrada": "txor",
+      "esperado": "txor",
+      "obtido": "txor",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Forma já válida em ALUPEC (sem alteração)"
+    },
+    {
+      "numero": 10,
+      "entrada": "tchoru",
+      "esperado": "txoru",
+      "obtido": "txoru",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Dígrafo <tx> (africada palatal surda) [Decreto-Lei n.º 67/98, Art. 3.º]"
+    },
+    {
+      "numero": 11,
+      "entrada": "kasa",
+      "esperado": "kaza",
+      "obtido": "kaza",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Grafema <z> intervocálico [Decreto-Lei n.º 67/98]"
+    },
+    {
+      "numero": 12,
+      "entrada": "casa",
+      "esperado": "kaza",
+      "obtido": "kaza",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 13,
+      "entrada": "kumida",
+      "esperado": "kumida",
+      "obtido": "kumida",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Forma já válida em ALUPEC (sem alteração)"
+    },
+    {
+      "numero": 14,
+      "entrada": "cumida",
+      "esperado": "kumida",
+      "obtido": "kumida",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Grafema <k> antes de a/o/u [Decreto-Lei n.º 67/98 (eliminação de ambiguidade do <c>)]"
+    },
+    {
+      "numero": 15,
+      "entrada": "kenti",
+      "esperado": "kenti",
+      "obtido": "kenti",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Forma já válida em ALUPEC (sem alteração)"
+    },
+    {
+      "numero": 16,
+      "entrada": "quente",
+      "esperado": "kenti",
+      "obtido": "kenti",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Grafema <k> antes de e/i [Decreto-Lei n.º 67/98 (princípio fonológico)]; Fechamento vocálico final átono /i/ [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 17,
+      "entrada": "cidade",
+      "esperado": "sidadi",
+      "obtido": "sidadi",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Grafema <s> antes de e/i [Decreto-Lei n.º 67/98]; Fechamento vocálico final átono /i/ [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 18,
+      "entrada": "coração",
+      "esperado": "korason",
+      "obtido": "korason",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 19,
+      "entrada": "ca",
+      "esperado": "ka",
+      "obtido": "ka",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 20,
+      "entrada": "nao",
+      "esperado": "ka",
+      "obtido": "ka",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 21,
+      "entrada": "ja",
+      "esperado": "dja",
+      "obtido": "dja",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 22,
+      "entrada": "ajuda",
+      "esperado": "djuda",
+      "obtido": "djuda",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 23,
+      "entrada": "genti",
+      "esperado": "djenti",
+      "obtido": "djenti",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 24,
+      "entrada": "gente",
+      "esperado": "djenti",
+      "obtido": "djenti",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 25,
+      "entrada": "trabalho",
+      "esperado": "trabadju",
+      "obtido": "trabadju",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 26,
+      "entrada": "trabaju",
+      "esperado": "trabadju",
+      "obtido": "trabadju",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Dígrafo <dj> (africada palatal sonora) [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 27,
+      "entrada": "mulher",
+      "esperado": "mudjer",
+      "obtido": "mudjer",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 28,
+      "entrada": "mujer",
+      "esperado": "mudjer",
+      "obtido": "mudjer",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Dígrafo <dj> (africada palatal sonora) [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 29,
+      "entrada": "olhar",
+      "esperado": "odja",
+      "obtido": "odja",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 30,
+      "entrada": "hoje",
+      "esperado": "oji",
+      "obtido": "oji",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 31,
+      "entrada": "amigo",
+      "esperado": "amigu",
+      "obtido": "amigu",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Fechamento vocálico final átono /u/ [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 32,
+      "entrada": "minino",
+      "esperado": "mininu",
+      "obtido": "mininu",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Fechamento vocálico final átono /u/ [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 33,
+      "entrada": "bonito",
+      "esperado": "bunitu",
+      "obtido": "bunitu",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 34,
+      "entrada": "fresco",
+      "esperado": "fresku",
+      "obtido": "fresku",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Grafema <k> antes de a/o/u [Decreto-Lei n.º 67/98 (eliminação de ambiguidade do <c>)]; Fechamento vocálico final átono /u/ [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 35,
+      "entrada": "vento",
+      "esperado": "bentu",
+      "obtido": "bentu",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 36,
+      "entrada": "fome",
+      "esperado": "fomi",
+      "obtido": "fomi",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 37,
+      "entrada": "sabe",
+      "esperado": "sabi",
+      "obtido": "sabi",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Fechamento vocálico final átono /i/ [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 38,
+      "entrada": "kafé",
+      "esperado": "kafé",
+      "obtido": "kafé",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Forma já válida em ALUPEC (sem alteração)"
+    },
+    {
+      "numero": 39,
+      "entrada": "avó",
+      "esperado": "avó",
+      "obtido": "avó",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Forma já válida em ALUPEC (sem alteração)"
+    },
+    {
+      "numero": 40,
+      "entrada": "pó",
+      "esperado": "pó",
+      "obtido": "pó",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Forma já válida em ALUPEC (sem alteração)"
+    },
+    {
+      "numero": 41,
+      "entrada": "n sta ku tcheu fomi",
+      "esperado": "N sta ku txeu fomi",
+      "obtido": "N sta ku txeu fomi",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 42,
+      "entrada": "m bai kaza",
+      "esperado": "N bai kaza",
+      "obtido": "N bai kaza",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Pronome clítico sujeito <N> em maiúscula [Decreto-Lei n.º 67/98; Veiga (1995)]"
+    },
+    {
+      "numero": 43,
+      "entrada": "n ka sabi",
+      "esperado": "N ka sabi",
+      "obtido": "N ka sabi",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Forma já válida em ALUPEC (sem alteração)"
+    },
+    {
+      "numero": 44,
+      "entrada": "pouco",
+      "esperado": "poku",
+      "obtido": "poku",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Grafema <k> antes de a/o/u [Decreto-Lei n.º 67/98 (eliminação de ambiguidade do <c>)]; Monotongação <ou> -> <o> [Lopes da Silva (1957); Veiga (1995)]; Fechamento vocálico final átono /u/ [Lopes da Silva (1957); DL 67/98]"
+    },
+    {
+      "numero": 45,
+      "entrada": "morabesa",
+      "esperado": "morabeza",
+      "obtido": "morabeza",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Grafema <z> intervocálico [Decreto-Lei n.º 67/98]"
+    },
+    {
+      "numero": 46,
+      "entrada": "escola",
+      "esperado": "skola",
+      "obtido": "skola",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 47,
+      "entrada": "agua",
+      "esperado": "agu",
+      "obtido": "agu",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 48,
+      "entrada": "comer",
+      "esperado": "kume",
+      "obtido": "kume",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 49,
+      "entrada": "homem",
+      "esperado": "omi",
+      "obtido": "omi",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Adaptação lexical informal → ALUPEC (Santiago) [Lang (2012); Quint (1999)]"
+    },
+    {
+      "numero": 50,
+      "entrada": "dreto",
+      "esperado": "dretu",
+      "obtido": "dretu",
+      "conforme": true,
+      "idempotente": true,
+      "regrasAplicadas": "Fechamento vocálico final átono /u/ [Lopes da Silva (1957); DL 67/98]"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-# Especificação de Arquitetura — Tradutor Kriolu (ALUPEC)
+# Especificação de Arquitetura (M1 — registo histórico) — Tradutor Kriolu (ALUPEC)
+
+> Nota: matriz revista, esquema SQLite atualizado, responsabilidades das 8 classes, declaração de IA e direitos encontram-se em [`entrega-m2/BLUEPRINT_M2.md`](../entrega-m2/BLUEPRINT_M2.md) / `BLUEPRINT_M2.pdf`.
 
 ## 1. Fluxo de Processamento (EM OBRA, p. 9)
 `Input Utilizador (Tempo Real)` → `TradutorController` → `MotorTraducao` → `NormalizadorALUPEC` → `RepositorioDicionario (SQLite + Fontes)` → `[Fallback: MotorSugestao (Levenshtein)]` → `Resposta Explicável`

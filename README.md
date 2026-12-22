@@ -118,3 +118,15 @@ Regras importantes:
 - **Novas regras fonéticas ALUPEC** — acrescentar uma linha a `regras_alupec` em `database/seed.sql` com `padrao_informal`, `substituicao_alupec`, `fundamento_teorico` e `ordem_aplicacao`; o `NormalizadorALUPEC` lê-as da base, sem alteração de código.
 - A decisão linguística é sempre humana: o importador apenas automatiza o encaminhamento e a validação, nunca substitui o motor determinístico por IA opaca.
 
+## 7. Entrega do Marco 2 (M2) — Blueprint, CT-01, declaração de IA e direitos
+
+A pasta [`entrega-m2/`](entrega-m2/README.md) reúne os artefactos de submissão do Marco 2 (31/12/2026):
+
+- [`BLUEPRINT_M2.pdf`](entrega-m2/BLUEPRINT_M2.pdf) (3 páginas) — matriz revista de regras, fontes, exemplos e exceções; esquema SQLite revisto; responsabilidades das classes; clarificação dos **50 termos do CT-01 (M2)** face aos **200–300 de M3** (225 entradas atuais); declaração de IA; fontes, direitos e ética. O documento M1 [`docs/ARQUITETURA_M1.md`](docs/ARQUITETURA_M1.md) permanece como registo histórico.
+- [`RELATORIO_CT01.pdf`](entrega-m2/RELATORIO_CT01.pdf) (4 páginas) e [`RELATORIO_CT01.md`](entrega-m2/RELATORIO_CT01.md) — evidências de execução real: **50/50 casos conformes (100%, meta ≥ 85%)**, **0 erros**, **50/50 idempotentes**, persistência confirmada (225 entradas, 10 regras, 5 fontes) e explicação das regras. Gerado por `npm run test:evidencias` a partir das regras e formas oficiais lidas do SQLite, sem alterar `tests/poc_50_palavras.test.js`.
+- [`ct01_resultados.json`](entrega-m2/ct01_resultados.json) — registo estruturado da execução.
+
+**Declaração de IA:** o motor de tradução e normalização é integralmente determinístico e auditável, sem modelos de linguagem nem APIs externas de IA. Todas as decisões linguísticas constam de regras ordenadas e entradas com fonte bibliográfica verificável; a escolha de fontes, a formulação de exceções e a aceitação de resultados são **decisões humanas do autor**. O assistente de programação (OpenCode) foi utilizado apenas como ferramenta de engenharia de código, testes e documentação, nunca para definir normas ALUPEC nem validar entradas lexicais.
+
+**Direitos:** o código original e os ficheiros compilados pelo autor são licenciados sob [MIT](LICENSE). As obras bibliográficas e legislativas citadas pertencem aos respetivos autores e editoras e são usadas apenas como referência e exemplos pontuais para fins académicos, sem reprodução integral de obras protegidas. Em conformidade com a CNPD-CV, não são recolhidos dados pessoais.
+
