@@ -1,7 +1,7 @@
 {
   "marco": "M2 — Entrega 31/12/2026",
   "casoTeste": "CT-01 — Normalização informal → ALUPEC oficial (Santiago)",
-  "executadoEm": "2026-12-22T20:02:26.318Z",
+  "executadoEm": "2026-12-22T20:26:17.293Z",
   "comando": "npm run db:init && npm run test:evidencias",
   "origemBateria": "tests/poc_50_palavras.test.js (50 casos, sem alteração)",
   "motor": "NormalizadorALUPEC alimentado por RepositorioDicionario (SQLite)",
@@ -14,6 +14,7 @@
   "taxaAcerto": "100%",
   "meta": ">= 85%",
   "metaAtingida": true,
+  "declaracaoIA": "Projeto, código e documentação desenvolvidos com auxílio de IA generativa (OpenCode, modelo Big Pickle), sob revisão e responsabilidade do autor César Augusto Correia Cardoso; decisões linguísticas humanas e motor em execução determinístico, sem IA.",
   "idempotentes": 50,
   "persistencia": {
     "caminho": "/home/cesar/Desktop/dhcp/tradutor-kriolu-alupec/database/kriolu_alupec.sqlite",
@@ -43,7 +44,7 @@
   },
   "regras": [
     {
-      "id": 421,
+      "id": 461,
       "variante_id": 1,
       "padrao_informal": "t?ch",
       "substituicao_alupec": "tx",
@@ -53,7 +54,7 @@
       "descricao": "Substitui \"ch\" e \"tch\" por \"tx\" (ex.: tcheu -> txeu, tchuba -> txuba)."
     },
     {
-      "id": 422,
+      "id": 462,
       "variante_id": 1,
       "padrao_informal": "qu([ei])",
       "substituicao_alupec": "k$1",
@@ -63,7 +64,7 @@
       "descricao": "Substitui \"que/qui\" por \"ke/ki\" (ex.: quem -> ken)."
     },
     {
-      "id": 423,
+      "id": 463,
       "variante_id": 1,
       "padrao_informal": "c([aou])",
       "substituicao_alupec": "k$1",
@@ -73,7 +74,7 @@
       "descricao": "Substitui \"ca/co/cu\" por \"ka/ko/ku\" (ex.: casa -> kaza)."
     },
     {
-      "id": 424,
+      "id": 464,
       "variante_id": 1,
       "padrao_informal": "c([ei])",
       "substituicao_alupec": "s$1",
@@ -83,7 +84,7 @@
       "descricao": "Substitui \"ce/ci\" etimológico por \"se/si\" (ex.: cidade -> sidadi)."
     },
     {
-      "id": 425,
+      "id": 465,
       "variante_id": 1,
       "padrao_informal": "ç",
       "substituicao_alupec": "s",
@@ -93,7 +94,7 @@
       "descricao": "Elimina o grafema \"ç\", substituindo-o por \"s\" (ex.: korason)."
     },
     {
-      "id": 426,
+      "id": 466,
       "variante_id": 1,
       "padrao_informal": "g([ei])",
       "substituicao_alupec": "dj$1",
@@ -103,7 +104,7 @@
       "descricao": "Adapta \"ge/gi\" aportuguesado para \"dje/dji\" (ex.: genti -> djenti)."
     },
     {
-      "id": 427,
+      "id": 467,
       "variante_id": 1,
       "padrao_informal": "(?<!d)j",
       "substituicao_alupec": "dj",
@@ -113,7 +114,7 @@
       "descricao": "Converte \"j\" etimológico em \"dj\" na variante de Santiago, sem duplicar formas já escritas com <dj> (ex.: ajuda -> djuda)."
     },
     {
-      "id": 428,
+      "id": 468,
       "variante_id": 1,
       "padrao_informal": "lh",
       "substituicao_alupec": "dj",
@@ -123,7 +124,7 @@
       "descricao": "Adapta grafias aportuguesadas com \"lh\" para \"dj\" (ex.: trabalho -> trabadju)."
     },
     {
-      "id": 429,
+      "id": 469,
       "variante_id": 1,
       "padrao_informal": "([aeiouáéíóú])s([aeiouáéíóú])",
       "substituicao_alupec": "$1z$2",
@@ -133,7 +134,7 @@
       "descricao": "Substitui \"s\" intervocálico com som /z/ por \"z\" (ex.: kasa -> kaza)."
     },
     {
-      "id": 430,
+      "id": 470,
       "variante_id": 1,
       "padrao_informal": "ou",
       "substituicao_alupec": "o",

@@ -11,6 +11,8 @@ Pasta identificada pelo projeto **Tradutor de Kriolu — ALUPEC** para submissã
 | `ct01_resultados.json` | Evidência estruturada gerada por execução real | §03.3 |
 | `gerar_pdfs.js` | Reproduz os PDFs a partir do Markdown e do JSON | reprodutibilidade |
 
+**Declaração de auxílio / autoria de IA:** o projeto e estes documentos foram elaborados com auxílio de IA generativa (OpenCode, modelo Big Pickle), sob revisão e responsabilidade do autor César Augusto Correia Cardoso; ver §6 do `BLUEPRINT_M2.pdf`, §7 do `RELATORIO_CT01.pdf` e §7 do `README.md`.
+
 ## Repositório e código
 
 - `database/schema.sql` — esquema SQLite revisto (5 tabelas, FK, índices)

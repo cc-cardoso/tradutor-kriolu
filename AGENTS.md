@@ -16,7 +16,7 @@ Ao editar, expandir ou refatorar qualquer parte deste projeto no **OpenCode**, r
   3. `MotorTraducao.js` — Orquestração da tradução em 3 níveis (expressão completa → palavra a palavra → fallback).
   4. `MotorSugestao.js` — Cálculo de proximidade ortográfica via Distância de Levenshtein (máx. 3 edições).
   5. `GestorContribuicoes.js` — Registo anónimo de sugestões da comunidade.
-- **Proibição de IA opaca:** Nunca substituir o motor determinístico por chamadas a APIs de LLMs externos. A transparência auditável das regras é um requisito central da defesa académica.
+- **Proibição de IA opaca:** Nunca substituir o motor determinístico por chamadas a APIs de LLMs externos. A transparência auditável das regras é um requisito central da defesa académica. O auxílio de IA na escrita de código e documentação é declarado explicitamente no `README.md` (§7) e no `entrega-m2/BLUEPRINT_M2.md` (§6) e não se confunde com o funcionamento do motor em tempo de execução.
 
 ---
 

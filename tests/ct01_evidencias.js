@@ -117,6 +117,7 @@ async function principal() {
     taxaAcerto: `${taxa}%`,
     meta: '>= 85%',
     metaAtingida: acertos / resultados.length >= 0.85,
+    declaracaoIA: 'Projeto, código e documentação desenvolvidos com auxílio de IA generativa (OpenCode, modelo Big Pickle), sob revisão e responsabilidade do autor César Augusto Correia Cardoso; decisões linguísticas humanas e motor em execução determinístico, sem IA.',
     idempotentes,
     persistencia,
     regras,
@@ -210,6 +211,8 @@ async function principal() {
   linhas.push('## 7. Nota de auditoria');
   linhas.push('');
   linhas.push('O ficheiro legado `tests/poc_normalizacao.test.js` não faz parte dos scripts npm e falha ao esperar `n` minúsculo em `n sta ku txeu fomi`; essa expectativa contradiz a regra ALUPEC vigente (`N` maiúsculo, Veiga 1995), pelo que foi mantido inalterado e não é usado como evidência CT-01.');
+  linhas.push('');
+  linhas.push('**Declaração de auxílio / autoria de IA:** este relatório e os scripts de evidência foram elaborados com auxílio de IA generativa (OpenCode, modelo Big Pickle), sob revisão e responsabilidade do autor César Augusto Correia Cardoso. Os valores apresentados resultam de execução real sobre a base SQLite, não de simulação; o motor de tradução em produção não utiliza IA.');
   linhas.push('');
 
   fs.writeFileSync(path.join(SAIDA, 'RELATORIO_CT01.md'), linhas.join('\n'), 'utf8');

@@ -125,3 +125,5 @@ Regras morfossintáticas e exceções implementadas em `NormalizadorALUPEC.js`:
 ## 7. Nota de auditoria
 
 O ficheiro legado `tests/poc_normalizacao.test.js` não faz parte dos scripts npm e falha ao esperar `n` minúsculo em `n sta ku txeu fomi`; essa expectativa contradiz a regra ALUPEC vigente (`N` maiúsculo, Veiga 1995), pelo que foi mantido inalterado e não é usado como evidência CT-01.
+
+**Declaração de auxílio / autoria de IA:** este relatório e os scripts de evidência foram elaborados com auxílio de IA generativa (OpenCode, modelo Big Pickle), sob revisão e responsabilidade do autor César Augusto Correia Cardoso. Os valores apresentados resultam de execução real sobre a base SQLite, não de simulação; o motor de tradução em produção não utiliza IA.

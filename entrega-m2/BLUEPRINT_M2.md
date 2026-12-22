@@ -71,11 +71,18 @@ Esta matriz **substitui a lista de 5 classes do blueprint M1** (`docs/ARQUITETUR
 - **M3 (evolução já antecipada):** o léxico foi expandido para **225 entradas** (faixa 200–300), com classes gramaticais, exemplos e fontes, além de frases, sugestões Levenshtein e contribuições anónimas. Estes elementos **não são exigidos no M2** e não substituem nem reduzem a evidência CT-01.
 - O CT-01 foi executado sobre as regras e formas oficiais **lidas da base SQLite atual**, não sobre uma lista simulada, pelo que a validação é diretamente aplicável ao código em produção.
 
-## 6. Declaração de IA
+## 6. Declaração de auxílio / autoria de IA
 
-O motor de tradução e normalização é **integralmente determinístico e auditável**: não utiliza modelos de linguagem, APIs externas de IA nem resultados probabilísticos. Todas as decisões linguísticas constam de regras ordenadas, exceções e entradas lexicais com fonte bibliográfica verificável.
+**Declaração:** este projeto foi desenvolvido **com auxílio de inteligência artificial generativa** — o assistente de programação **OpenCode (modelo Big Pickle)** — na escrita e revisão do código-fonte, scripts de teste, migrações, documentação técnica e geração dos PDFs de entrega. Parte do código e da documentação foi, portanto, **produzida com participação de IA**, sob supervisão, revisão e validação do autor humano **César Augusto Correia Cardoso**, que assume a autoria e a responsabilidade integral pelo trabalho submetido.
 
-Foi utilizado um assistente de programação (OpenCode) como **ferramenta de engenharia** para escrita de código, testes e documentação. O assistente **não** determinou normas ALUPEC nem validou entradas lexicais: a seleção de fontes, a formulação de exceções e a aceitação de resultados foram **decisões humanas do autor**, verificadas por execução real das baterias de teste e confrontadas com a legislação e a bibliografia citadas.
+| Âmbito | Participação da IA | Responsabilidade |
+| --- | --- | --- |
+| Código, rotas, modelos, interface, scripts e baterias de teste | Código gerado/refatorado com auxílio do assistente | Revisado, executado e validado pelo autor |
+| Documentação, blueprint e relatório CT-01 | Redação assistida a partir de execuções reais | Factos, fontes e conclusões conferidos pelo autor |
+| Normas ALUPEC, fontes, entradas do léxico e exceções | **Não** foram decididas pela IA | Decisão linguística humana, confrontada com DL 67/98, DL 8/2009 e bibliografia citada |
+| Motor em execução (aplicação publicada) | **Sem IA** | Determinístico e auditável; nenhum LLM ou API externa é invocado em tempo de execução |
+
+Não foram usados resultados simulados nem conteúdo gerado por IA como evidência linguística: o CT-01 foi executado contra as regras e formas oficiais persistidas em SQLite.
 
 ## 7. Fontes, direitos e proteção de dados
 
