@@ -554,7 +554,6 @@ textarea::placeholder {
 .rule-card {
   background-color: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-left: 4px solid var(--terracotta);
   border-radius: 6px;
   padding: 0.65rem 0.85rem;
 }
